@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Пион — цветочная мастерская</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Пион — цветочная мастерская на Большой Садовой, 8 в Москве. Свежие букеты, собранные в день заказа, доставка по Москве от двух часов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ПИОН — демо-сайт цветочной мастерской.
+     ГДЕ ЧТО МЕНЯТЬ:
+     1. Цвета и шрифты  — блок :root ниже
+     2. Тексты          — HTML-часть после стилей
+     3. Букеты и цены   — массив BOUQUETS в самом низу файла
+     4. Телефон, Telegram, часы работы — блок НАСТРОЙКИ в самом низу
+     ============================================================ */
+  :root {
+    color-scheme: light;
+    --cream: #fbf6f1;          /* основа фона, к ней подмешивается цвет букета */
+    --card: #fffaf6;
+    --ink: #2b2a25;
+    --muted: #666357;
+    --green: #2f5a3d;          /* листья с фото */
+    --green-deep: #234530;
+    --rose: #b84b6b;           /* розы и пионы с фото */
+    --line: rgba(43, 42, 37, .14);
+    --font-display: 'Prata', 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  html.lock { overflow: hidden; }
+  body {
+    margin: 0; background-color: #f6e6e3; color: var(--ink);
+    font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+    transition: background-color 1.5s ease; overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+  .sec { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .sign { padding: .5rem 1.05rem; border: 1.5px solid transparent; border-radius: 999px; width: fit-content;
+    background: linear-gradient(rgba(251, 246, 241, .92), rgba(251, 246, 241, .92)) padding-box, conic-gradient(from var(--ang), #f0a3b8, #f3d9a2, #cdbdf0, #b6dccf, #f0a3b8) border-box;
+    animation: ang 10s linear infinite; box-shadow: 0 8px 22px -14px rgba(184, 74, 107, .6); }
+  @keyframes ang { to { --ang: 360deg; } }
+  @supports not (-webkit-touch-callout: none) {
+    .hero h1 .acc { background: linear-gradient(100deg, #b84a6b 0%, #d98aa8 28%, #c59a4e 50%, #d98aa8 72%, #b84a6b 100%) 0 0 / 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: pearl 12s ease-in-out infinite alternate; }
+    @keyframes pearl { to { background-position: 100% 0; } }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .sign, .hero h1 .acc { animation: none; } }
+  .label { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); }
+  .sec-head { display: grid; gap: .8rem; margin-bottom: 2.2rem; max-width: 40rem; }
+  .sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* ---------- кнопки: заливка вытекает снизу ---------- */
+  .btn {
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    padding: .95rem 1.7rem; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; text-align: center;
+    font-size: .92rem; font-weight: 700; letter-spacing: .01em; line-height: 1.1;
+    transition: color .35s ease, border-color .35s ease, transform .25s ease;
+  }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transform: translateY(102%); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .btn:hover::before, .btn:focus-visible::before { transform: none; } }
+  .btn, .chip, .view button, .info-card, .burger, .drawer-x { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  @media (hover: hover) { .btn:active { transform: scale(.98); } }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary::before { background: var(--rose); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost::before { background: var(--ink); }
+  @media (hover: hover) { .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--cream); } }
+  .btn-sm { padding: .7rem 1.15rem; font-size: .82rem; }
+  .btn-block { width: 100%; }
+
+  /* ---------- шапка ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(251, 246, 241, .74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+  }
+  .head-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); font-size: 2.15rem; line-height: 1; }
+  .nav { display: none; gap: 1.6rem; }
+  .nav a, .quick a { position: relative; text-decoration: none; font-size: .9rem; font-weight: 600; padding: .5rem 0; color: var(--muted); transition: color .25s; white-space: nowrap; }
+  .nav a::after, .quick a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: 2px; background: var(--rose); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .nav a:hover, .nav a.on, .quick a:hover, .quick a.on { color: var(--ink); }
+  .nav a.on::after, .nav a:hover::after, .quick a.on::after, .quick a:hover::after { transform: scaleX(1); }
+  .head-right { display: flex; align-items: center; gap: .8rem; }
+  .head-phone { display: none; text-decoration: none; font-weight: 700; font-size: .92rem; white-space: nowrap; }
+  .head-cta { display: none; }
+  .burger { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; position: relative; }
+  .burger i { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .4s cubic-bezier(.2, .7, .2, 1), top .4s; }
+  .burger i:nth-child(1) { top: 16px; } .burger i:nth-child(2) { top: 26px; }
+  .burger[aria-expanded="true"] i:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+  .quick { display: flex; gap: 1rem; }
+  @media (max-width: 380px) { .quick { display: none; } }
+  @media (min-width: 960px) {
+    .nav, .head-phone, .head-cta { display: flex; }
+    .burger, .quick { display: none; }
+  }
+
+  /* выезжающее меню */
+  .drawer {
+    position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: 1fr auto; padding: calc(88px + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(24px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+    background: var(--cream); clip-path: circle(0 at calc(100% - 40px) 44px); visibility: hidden;
+    transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s; overflow-y: auto;
+  }
+  .drawer.open { clip-path: circle(150% at calc(100% - 40px) 44px); visibility: visible; transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+  .drawer-x { position: fixed; z-index: 1; top: calc(11px + env(safe-area-inset-top, 0px)); right: var(--gutter-r); width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; }
+  .drawer-x i { position: absolute; left: 12px; right: 12px; top: 21px; height: 2px; background: var(--ink); border-radius: 2px; transform: rotate(45deg); }
+  .drawer-x i + i { transform: rotate(-45deg); }
+  .drawer nav { display: grid; align-content: start; gap: .2rem; }
+  .drawer nav a { font-family: var(--font-display); font-size: clamp(1.9rem, 8vw, 2.6rem); text-decoration: none; padding: .35rem 0; opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1), color .2s; }
+  .drawer.open nav a { opacity: 1; transform: none; }
+  .drawer.open nav a:nth-child(1) { transition-delay: .25s; } .drawer.open nav a:nth-child(2) { transition-delay: .3s; } .drawer.open nav a:nth-child(3) { transition-delay: .35s; } .drawer.open nav a:nth-child(4) { transition-delay: .4s; } .drawer.open nav a:nth-child(5) { transition-delay: .45s; }
+  @media (hover: hover) { .drawer nav a:hover { color: var(--rose); } }
+  .drawer-foot { display: grid; gap: .9rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .drawer-foot a.tel { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+  .drawer-foot small { color: var(--muted); }
+
+  /* ---------- первый экран ---------- */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem); }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; position: relative; z-index: 1; }
+  .hero-copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); }
+  .hero h1 .acc { color: var(--rose); }
+  .lead { font-size: 1.12rem; max-width: 30rem; color: #46443b; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .points { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: .9rem; font-weight: 600; }
+  .points li { display: inline-flex; align-items: center; gap: .5rem; }
+  @media (min-width: 700px) { .points li + li::before { content: ""; width: 18px; height: 1px; background: var(--ink); opacity: .45; margin-right: .4rem; } }
+  .points li + li::before-x { content: ""; width: 18px; height: 1px; background: var(--ink); opacity: .45; margin-right: .4rem; }
+  .hero-art { position: relative; width: min(100%, 460px); aspect-ratio: 4 / 5; margin-inline: auto; margin-bottom: 1.5rem; }
+  .art-main { position: absolute; inset: 0; border-radius: 46% 5% 46% 5% / 34% 4% 34% 4%; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(80, 40, 50, .55); }
+  .hero-art::before { content: ""; position: absolute; inset: 0; translate: 3% 3.5%; border: 1.5px solid var(--rose); border-radius: 46% 5% 46% 5% / 34% 4% 34% 4%; opacity: .55; }
+  .art-main img, .art-a img, .art-b img { width: 100%; height: 100%; object-fit: cover; }
+  .art-a { position: absolute; left: -8%; bottom: 10%; width: 34%; aspect-ratio: 3 / 4; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; overflow: hidden; box-shadow: 0 20px 40px -22px rgba(80, 40, 50, .6); animation: float 9s ease-in-out infinite alternate; }
+  .art-b { position: absolute; right: -5%; bottom: -5%; width: 34%; aspect-ratio: 1; border-radius: 5% 50% 5% 50%; overflow: hidden; box-shadow: 0 20px 40px -22px rgba(80, 40, 50, .6); animation: float 11s ease-in-out -3s infinite alternate; }
+  @keyframes float { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-14px) rotate(1.5deg); } }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr .95fr; } .hero-art { margin-bottom: 0; } }
+  .petals { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .petals span {
+    position: absolute; top: -40px; left: var(--x); width: var(--s); height: calc(var(--s) * 1.35); opacity: 0;
+    background: linear-gradient(135deg, #f7c3d0, #e58aa3); border-radius: 70% 0 70% 0;
+    animation: fall var(--t) linear var(--d) infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: .75; }
+    50% { transform: translate3d(40px, 45vh, 0) rotate(200deg); }
+    90% { opacity: .6; }
+    100% { transform: translate3d(-30px, 95vh, 0) rotate(420deg); opacity: 0; }
+  }
+
+  /* ---------- каталог ---------- */
+  .tools { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .9rem 1.2rem; margin-bottom: 2rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .view { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; background: rgba(255, 255, 255, .55); }
+  .view button { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: transparent; border-radius: 999px; padding: .5rem .9rem; font: 600 .85rem var(--font-body, sans-serif); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+  .view button svg { width: 16px; height: 16px; fill: currentColor; }
+  .view button[aria-pressed="true"] { background: var(--green); color: #fff; }
+  .grid.tiles { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .grid.tiles .card { border-radius: 16px; }
+  .grid.tiles .card-img { aspect-ratio: 1; }
+  .grid.tiles .card p { display: none; }
+  .grid.tiles .card-body { padding: .7rem .8rem .85rem; gap: .2rem; }
+  .grid.tiles .card h3 { font-size: 1.02rem; line-height: 1.2; }
+  .grid.tiles .card-foot { flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: .3rem; }
+  .grid.tiles .card-foot .btn { width: 100%; padding-inline: .5rem; }
+  @media (min-width: 720px) { .grid.tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; } .grid.tiles .card h3 { font-size: 1.15rem; } }
+  @media (max-width: 480px) { .view button span { display: none; } .view button { padding: .55rem .7rem; } }
+  .chip { border: 1.5px solid var(--line); background: rgba(255, 255, 255, .55); border-radius: 999px; padding: .6rem 1.1rem; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background .3s, color .3s, border-color .3s, transform .2s; }
+  @media (hover: hover) { .chip:hover { border-color: var(--ink); } }
+  .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .grid { display: grid; gap: 1.3rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .55s cubic-bezier(.2, .7, .2, 1), box-shadow .55s, opacity .3s, border-color .3s;
+  }
+  @media (hover: hover) { .card:hover { transform: translateY(-6px); box-shadow: 0 28px 44px -28px rgba(70, 40, 40, .45); border-color: rgba(43, 42, 37, .28); } }
+  .card.out { opacity: 0 !important; transform: scale(.95) !important; }
+  .js .card.reveal.in { transition: transform .55s cubic-bezier(.2, .7, .2, 1), box-shadow .55s, opacity .3s, border-color .3s; transition-delay: 0s; }
+  @media (hover: hover) { .js .card.reveal.in:hover { transform: translateY(-6px); } }
+  .card-img { aspect-ratio: 4 / 5; overflow: hidden; background: #eadfd6; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .card:hover .card-img img { transform: scale(1.07); } }
+  .card-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem 1.15rem 1.25rem; flex: 1; }
+  .card h3 { font-size: 1.3rem; }
+  .card p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; padding-top: .7rem; }
+  .price { font-family: var(--font-display); font-size: 1.3rem; color: var(--green); white-space: nowrap; }
+  .empty { display: none; color: var(--muted); }
+  .note { margin-top: 1.6rem; color: var(--muted); font-size: .92rem; }
+  .note a { font-weight: 700; }
+
+  /* ---------- две кнопки вместо длинных разделов ---------- */
+  .info-row { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .info-grid { display: grid; gap: 1.1rem; }
+  .info-card { text-align: left; cursor: pointer; display: grid; gap: .45rem; padding: 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .5);
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1), background .3s, box-shadow .5s; }
+  @media (hover: hover) { .info-card:hover { transform: translateY(-4px); background: #fffaf6; box-shadow: 0 24px 40px -28px rgba(60, 50, 30, .45); } }
+  .ic-t { font-family: var(--font-display); font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.1; }
+  .ic-s { color: var(--muted); }
+  .ic-go { margin-top: .5rem; font-size: .85rem; font-weight: 700; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .5s cubic-bezier(.2, .7, .2, 1); padding-bottom: 2px; }
+  .ic-go::after { content: "  \2192"; }
+  @media (hover: hover) { .info-card:hover .ic-go { background-size: 100% 1.5px; } }
+  @media (min-width: 700px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+  .info-body { display: grid; gap: 1rem; margin-top: 1.1rem; }
+  .info-body p { color: #46443b; }
+  .info-body p b { color: var(--ink); }
+  .dl { display: grid; gap: 1.1rem; margin: 1.2rem 0 .4rem; }
+  .dl div { display: flex; align-items: baseline; gap: .7rem; }
+  .dl dt { font-weight: 700; }
+  .dl dt small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; margin-top: .1rem; }
+  .dl .lead { flex: 1; min-width: 12px; border-bottom: 1.5px dotted rgba(43, 42, 37, .35); transform: translateY(-5px); }
+  .dl dd { margin: 0; font-family: var(--font-display); font-size: 1.35rem; white-space: nowrap; }
+
+  /* ---------- о нас ---------- */
+  .about { display: grid; gap: 2.5rem; align-items: center; }
+  .about-text { display: grid; gap: 1.1rem; }
+  .about-text p { color: #46443b; font-size: 1.05rem; }
+  .collage { position: relative; padding-bottom: 14%; }
+  .collage .big { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 11; box-shadow: 0 34px 60px -38px rgba(60, 50, 30, .6); }
+  .collage .big img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+  .collage .small { position: absolute; left: -3%; bottom: 0; width: 52%; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; border: 6px solid var(--cream); box-shadow: 0 24px 44px -26px rgba(60, 50, 30, .65); }
+  .collage .small img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.05fr; gap: 4rem; } }
+
+  /* ---------- контакты ---------- */
+  .contact-grid { display: grid; gap: 1.2rem; }
+  .cbox { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.7rem; display: grid; gap: .9rem; align-content: start; }
+  .cbox h3 { font-size: 1.5rem; }
+  .cbox p { color: var(--muted); }
+  .big-phone { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); text-decoration: none; }
+  .cbtns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .3rem; }
+  .status { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .92rem; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #9aa; }
+  .status.open::before { background: #4f9a5f; box-shadow: 0 0 0 0 rgba(79, 154, 95, .5); animation: ping 2.2s infinite; }
+  .status.closed::before { background: #c4644f; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(79, 154, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 154, 95, 0); } }
+  @media (min-width: 820px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2rem 5.5rem; color: var(--muted); font-size: .88rem; background: rgba(251, 246, 241, .6); }
+  .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 2rem; }
+  .foot-in .logo { font-size: 1.6rem; color: var(--ink); }
+  .float-cta { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 16px 30px -12px rgba(30, 60, 40, .55); }
+  @media (min-width: 720px) { .float-cta { display: none; } footer { padding-bottom: 2rem; } }
+
+  /* ---------- окно заказа ---------- */
+  dialog.order { border: 0; padding: 0; border-radius: 24px; background: var(--card); color: var(--ink); color-scheme: light; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-shadow: 0 40px 90px rgba(40, 20, 30, .4); }
+  dialog.order::backdrop { background: rgba(43, 30, 30, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  dialog.order[open] { animation: pop .4s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  .order-in { padding: 1.7rem 1.5rem 1.6rem; position: relative; }
+  .order-x { position: absolute; top: .9rem; right: .9rem; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; font-size: 1.3rem; cursor: pointer; transition: background .25s, color .25s; }
+  @media (hover: hover) { .order-x:hover { background: var(--ink); color: var(--cream); } }
+  .order h2 { font-size: 1.7rem; margin-right: 3rem; }
+  .order-sub { margin-top: .5rem; color: var(--muted); }
+  .order form { margin-top: 1.2rem; display: grid; gap: .9rem; }
+  .order .row { display: grid; gap: .9rem; grid-template-columns: 1fr 1fr; }
+  .order label { display: grid; gap: .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+  .order input, .order select, .order textarea { font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: .75rem .85rem; width: 100%; min-width: 0; }
+  .order input:focus, .order select:focus, .order textarea:focus { outline: 2px solid var(--rose); outline-offset: 1px; border-color: var(--rose); }
+  .order .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .order-msg { min-height: 1.2rem; font-size: .9rem; color: #b13d3d; }
+  .order-msg a { color: var(--green); font-weight: 700; }
+  .order .btn[disabled] { opacity: .6; cursor: wait; }
+  .order-done { display: none; }
+  .order.sent .order-done { display: block; }
+  .order.sent form, .order.sent .order-head { display: none; }
+  .order-done p { margin: .8rem 0 1.4rem; color: #46443b; font-size: 1.1rem; }
+  @media (max-width: 440px) { .order .row { grid-template-columns: 1fr; } }
+
+
+  /* ---------- логотип: вместо «о» нарисованный пион ---------- */
+  .wm-wrap { display: inline-grid; gap: .32rem; justify-items: start; }
+  .wm { display: inline-flex; align-items: baseline; font-family: var(--font-display); letter-spacing: .01em; }
+  .wm-o { display: inline-block; width: 1.08em; height: 1.08em; margin: 0 -.04em; align-self: center; transform: translateY(.1em); color: var(--rose); }
+  .wm-o svg { width: 100%; height: 100%; overflow: visible; animation: breathe-o 7s ease-in-out 3s infinite alternate; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .logo:hover .wm-o svg { animation-play-state: paused; transform: rotate(72deg) scale(1.1); } }
+  .wm-o .pt { transform-origin: 20px 21px; transform: scale(0); animation: open .95s cubic-bezier(.3, 1.45, .5, 1) calc(.25s + var(--i) * .1s) forwards; }
+  @keyframes open { to { transform: scale(1); } }
+  @keyframes breathe-o { from { transform: rotate(0deg) scale(1); } to { transform: rotate(14deg) scale(1.06); } }
+  .wm-sub { font-family: var(--font-body); font-size: .5rem; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--muted); padding-left: .1em; }
+
+  /* ---------- живой фон ---------- */
+  @property --c1 { syntax: '<color>'; inherits: true; initial-value: #f4cdd5; }
+  @property --c2 { syntax: '<color>'; inherits: true; initial-value: #dfe8d6; }
+  @property --c3 { syntax: '<color>'; inherits: true; initial-value: #f7e3b0; }
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --sp: 0; --c1: #f4cdd5; --c2: #dfe8d6; --c3: #f7e3b0;
+    transition: --c1 1.8s ease, --c2 1.8s ease, --c3 1.8s ease; }
+  .blob { position: absolute; border-radius: 50%; will-change: transform; transition: transform 1.3s cubic-bezier(.2, .6, .2, 1); animation: breathe 17s ease-in-out infinite alternate; }
+  .b1 { left: -20vmax; top: -20vmax; width: 66vmax; height: 66vmax; background: radial-gradient(closest-side, var(--c1), transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 85%, transparent), transparent); transform: translate3d(calc(var(--sp) * 46vw), calc(var(--sp) * 62vh), 0); }
+  .b2 { right: -22vmax; bottom: -24vmax; width: 70vmax; height: 70vmax; background: radial-gradient(closest-side, var(--c2), transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--c2) 90%, transparent), transparent); transform: translate3d(calc(var(--sp) * -40vw), calc(var(--sp) * -70vh), 0); animation-delay: -6s; }
+  .b3 { left: 28vw; top: 22vh; width: 48vmax; height: 48vmax; background: radial-gradient(closest-side, var(--c3), transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--c3) 75%, transparent), transparent); transform: translate3d(calc(var(--sp) * -32vw), calc(var(--sp) * 34vh), 0); animation-delay: -11s; }
+  @keyframes breathe { from { scale: 1; } to { scale: 1.2; } }
+  .botany { position: absolute; inset: 0; color: var(--green); }
+  .br { position: absolute; bottom: -8vh; width: clamp(150px, 16vw, 260px); height: 125vh; opacity: .9; transform-origin: 50% 100%; translate: 0 calc(var(--sp) * -16vh); animation: sway 11s ease-in-out infinite alternate; }
+  .br.l { left: -46px; }
+  .br.r { right: -46px; transform: scaleX(-1); animation-delay: -5s; }
+  .br svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes sway { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
+  .bg::after { content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
+  @media (max-width: 700px) { .br { opacity: .15; width: 150px; } .br.r { display: none; } }
+
+  /* ---------- бегущая лента цветов ---------- */
+  .ribbon { overflow: hidden; padding-block: 1.3rem; border-block: 1px solid var(--line); background: rgba(255, 255, 255, .38);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .track { display: flex; align-items: center; width: max-content; animation: run 52s linear infinite; }
+  @media (hover: hover) { .ribbon:hover .track { animation-play-state: paused; } }
+  .track span { font-family: var(--font-display); font-size: clamp(1.8rem, 4.8vw, 3.1rem); line-height: 1.2; padding-inline: 1.3rem; white-space: nowrap; }
+  .track span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.2px var(--rose); }
+  .track i { flex: none; width: 1px; height: 34px; background: var(--ink); opacity: .35; transform: rotate(22deg); }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* ---------- заголовки появляются по словам ---------- */
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
+  .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.05s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * .07s + var(--d, 0s)); }
+  .split.in .w > span, .in .split .w > span { transform: none; }
+  .js .split.reveal { opacity: 1; transform: none; transition: none; }
+
+  /* ---------- параллакс первого экрана и мягкое появление фото ---------- */
+  .art-main { translate: 0 calc(var(--p, 0) * 26px); }
+  .art-a { translate: 0 calc(var(--p, 0) * -70px); }
+  .art-b { translate: 0 calc(var(--p, 0) * -120px); }
+  .js .card.reveal:not(.in) .card-img img { transform: scale(1.2); }
+
+  /* ---------- появление при прокрутке ---------- */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .petals { display: none; }
+    .wm-o .pt { transform: none; }
+    .w > span { transform: none; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+  <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" result="d"/><feGaussianBlur in="d" stdDeviation="1.6"/></filter>
+</svg>
+<div class="bg" id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="botany" id="botany"></div></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Пион, цветочная мастерская, на главную"><span class="wm-wrap"><span class="wm" aria-hidden="true">Пи<span class="wm-o"></span>н</span><small class="wm-sub" aria-hidden="true">мастерская</small></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#catalog">Букеты</a><a href="#how" data-info="how">Как заказать</a><a href="#delivery" data-info="delivery">Доставка</a><a href="#about">О нас</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="head-right">
+      <nav class="quick" aria-label="Быстрый переход"><a href="#catalog">Букеты</a><a href="#contacts">Контакты</a></nav>
+      <a class="head-phone" data-tel href="tel:+74950002424">+7 (495) 000-24-24</a>
+      <button class="btn btn-primary btn-sm head-cta" type="button" data-order="">Заказать</button>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <button class="drawer-x" type="button" aria-label="Закрыть меню"><i></i><i></i></button>
+  <nav aria-label="Меню">
+    <a href="#catalog">Букеты</a><a href="#how" data-info="how">Как заказать</a><a href="#delivery" data-info="delivery">Доставка</a><a href="#about">О нас</a><a href="#contacts">Контакты</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="tel" data-tel href="tel:+74950002424">+7 (495) 000-24-24</a>
+    <small>Ежедневно 9:00–21:00 · Большая Садовая, 8</small>
+    <button class="btn btn-primary btn-block" type="button" data-order="">Заказать букет</button>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero" data-tone="#f4d6dc">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label sign reveal">Большая Садовая, 8</p>
+        <h1 class="reveal" style="--d:.08s">Цветы и букеты <span class="acc">в центре Москвы</span></h1>
+        <p class="lead reveal" style="--d:.16s">Заходите во двор на Большой Садовой или закажите доставку: по Москве привезём за два часа. Открытку напишем от руки.</p>
+        <div class="hero-actions reveal" style="--d:.24s">
+          <a class="btn btn-primary" href="#catalog">Смотреть букеты</a>
+          <a class="btn btn-ghost" data-tel href="tel:+74950002424">Позвонить</a>
+        </div>
+        <ul class="points reveal" style="--d:.32s"><li>Открыто с 9 до 21 каждый день</li><li>Доставка от 390 ₽</li></ul>
+      </div>
+      <div class="hero-art reveal" style="--d:.15s">
+        <div class="art-main"><img src="img/roses.jpg" width="1100" height="1467" alt="Букет из розовых и кремовых роз" style="object-position: 50% 78%"></div>
+        <div class="art-a"><img src="img/peonies.jpg" width="900" height="1350" alt="Пионы в нежной упаковке" style="object-position: 50% 30%"></div>
+        <div class="art-b"><img src="img/tulips.jpg" width="900" height="1350" alt="Букет тюльпанов" style="object-position: 50% 35%"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="catalog" data-tone="#f6e6e3">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="label">Каталог</p>
+        <h2>Что есть сегодня</h2>
+      </div>
+      <div class="tools reveal">
+        <div class="filters" id="filters" role="group" aria-label="Фильтр по поводу"></div>
+        <div class="view" id="view" role="group" aria-label="Вид каталога">
+          <button type="button" data-v="tiles" aria-pressed="true" aria-label="Плитка"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg><span>Плитка</span></button>
+          <button type="button" data-v="list" aria-pressed="false" aria-label="Лента"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1.5"/><rect x="2" y="11" width="16" height="7" rx="1.5"/></svg><span>Лента</span></button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">Для этого повода пока ничего нет, выберите другой.</p>
+      <p class="note reveal">Нужен другой цвет, состав или бюджет? <a data-tel href="tel:+74950002424">Позвоните</a>, флорист подскажет.</p>
+    </div>
+  </section>
+
+  <section class="sec info-row" id="info" data-tone="#dfe8d6">
+    <div class="wrap info-grid">
+      <button class="info-card reveal" type="button" data-info="how"><span class="ic-t">Как заказать</span><span class="ic-s">Выбрать, назвать адрес, получить фото</span><span class="ic-go">Открыть</span></button>
+      <button class="info-card reveal" style="--d:.1s" type="button" data-info="delivery"><span class="ic-t">Доставка</span><span class="ic-s">От 390 ₽, по Москве за два часа</span><span class="ic-go">Открыть</span></button>
+    </div>
+  </section>
+
+  <section class="sec" id="about" data-tone="#e8dff0">
+    <div class="wrap about">
+      <div class="about-text">
+        <p class="label reveal">О нас</p>
+        <h2 class="reveal" style="--d:.08s">Мастерская во дворе</h2>
+        <p class="reveal" style="--d:.14s">Работаем с 2019 года. Цветы нам привозят три раза в неделю, а чего не хватает, докупаем утром в день сборки.</p>
+        <p class="reveal" style="--d:.2s">Перед выездом курьера присылаем фото готового букета. Если что-то не так, переделаем.</p>
+      </div>
+      <div class="collage reveal" style="--d:.12s">
+        <div class="big"><img src="img/florist.jpg" width="1400" height="696" loading="lazy" alt="Флорист подбирает цветы для букета"></div>
+        <div class="small"><img src="img/shop.jpg" width="1400" height="933" loading="lazy" alt="Утренняя поставка в мастерской"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts" data-tone="#f4d6dc">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="label">Контакты</p>
+        <h2>Где нас найти</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="cbox reveal">
+          <h3>Адрес</h3>
+          <p>Москва, Большая Садовая, 8.<br>Вход со двора, у двери вывеска с пионом.</p>
+          <div class="cbtns">
+            <a class="btn btn-primary btn-sm" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F%2C%208" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>
+            <button class="btn btn-ghost btn-sm" type="button" id="copy-addr">Скопировать адрес</button>
+          </div>
+        </div>
+        <div class="cbox reveal" style="--d:.1s">
+          <h3>Телефон и часы</h3>
+          <a class="big-phone" data-tel href="tel:+74950002424">+7 (495) 000-24-24</a>
+          <p>Каждый день с 9 до 21.</p>
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="cbtns">
+            <button class="btn btn-primary btn-sm" type="button" data-order="">Заказать букет</button>
+            <a class="btn btn-ghost btn-sm" data-tg target="_blank" rel="noopener" href="https://t.me/cutkoski">Написать в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="logo" href="#top" aria-label="Пион, цветочная мастерская, на главную"><span class="wm-wrap"><span class="wm" aria-hidden="true">Пи<span class="wm-o"></span>н</span><small class="wm-sub" aria-hidden="true">мастерская</small></span></a>
+    <span>Большая Садовая, 8, Москва</span>
+    <span>Демонстрационный сайт вымышленной цветочной мастерской</span>
+  </div>
+</footer>
+
+<button class="btn btn-primary float-cta" type="button" data-order="">Заказать букет</button>
+
+<dialog class="order info" id="info-how" aria-labelledby="info-how-t">
+  <div class="order-in">
+    <button class="order-x" type="button" data-close aria-label="Закрыть">&times;</button>
+    <h2 id="info-how-t">Как заказать</h2>
+    <div class="info-body">
+      <p><b>Выберите букет.</b> Нажмите «Заказать» в каталоге. Если хочется что-то другое, позвоните, соберём по вашему описанию.</p>
+      <p><b>Скажите, куда и когда.</b> Нужны дата, двухчасовой интервал, адрес и текст открытки, если она нужна. Мы перезвоним в течение 15 минут.</p>
+      <p><b>Посмотрите фото.</b> Перед выездом курьера пришлём снимок готового букета. Не понравится, переделаем.</p>
+      <button class="btn btn-primary" type="button" data-order="">Заказать букет</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="order info" id="info-delivery" aria-labelledby="info-delivery-t">
+  <div class="order-in">
+    <button class="order-x" type="button" data-close aria-label="Закрыть">&times;</button>
+    <h2 id="info-delivery-t">Доставка</h2>
+    <dl class="dl">
+      <div><dt>По Москве, в пределах МКАД<small>Бесплатно, если букет от 5 000 ₽</small></dt><span class="lead"></span><dd>390 ₽</dd></div>
+      <div><dt>Срочно, за два часа<small>Если заказ оформлен до 19:00</small></dt><span class="lead"></span><dd>+250 ₽</dd></div>
+      <div><dt>Самовывоз<small>Большая Садовая, 8, соберём за полчаса</small></dt><span class="lead"></span><dd>0 ₽</dd></div>
+    </dl>
+    <div class="info-body">
+      <p>Привозим в интервалы 10–12, 12–14, 14–16, 16–18, 18–20 и 20–22. Курьер звонит за полчаса до приезда.</p>
+      <button class="btn btn-primary" type="button" data-order="">Заказать букет</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="order" id="order" aria-labelledby="order-title">
+  <div class="order-in">
+    <button class="order-x" type="button" id="order-close" aria-label="Закрыть">&times;</button>
+    <div class="order-head">
+      <h2 id="order-title">Заказать букет</h2>
+      <p class="order-sub">Оставьте номер, мы перезвоним в течение 15 минут и уточним детали.</p>
+    </div>
+    <form id="order-form" novalidate>
+      <label>Букет<select name="bouquet" id="o-bouquet"></select></label>
+      <div class="row">
+        <label>Имя<input name="name" type="text" autocomplete="given-name" maxlength="60" required></label>
+        <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" maxlength="25" required></label>
+      </div>
+      <div class="row">
+        <label>Дата доставки<input name="date" id="o-date" type="date" required></label>
+        <label>Интервал<select name="slot" id="o-slot" required></select></label>
+      </div>
+      <label>Адрес доставки<input name="address" type="text" autocomplete="street-address" maxlength="160" placeholder="улица, дом, квартира" required></label>
+      <label>Текст открытки (по желанию)<textarea name="card" rows="2" maxlength="200"></textarea></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="order-msg" id="order-msg" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="order-send">Отправить заказ</button>
+    </form>
+    <div class="order-done">
+      <h2>Заказ отправлен</h2>
+      <p>Спасибо! Скоро перезвоним, уточним детали и пришлём фото букета перед доставкой.</p>
+      <button class="btn btn-ghost" type="button" id="order-ok">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ============================================================
+     НАСТРОЙКИ — меняйте здесь
+     ============================================================ */
+  const TG_LINK = 'https://t.me/cutkoski';   // ссылка Telegram
+  const PHONE_TEL = 'tel:+74950002424';       // телефон для ссылок
+  const OPEN_HOUR = 9, CLOSE_HOUR = 21;       // часы работы (московское время)
+  const SLOTS = ['10:00–12:00', '12:00–14:00', '14:00–16:00', '16:00–18:00', '18:00–20:00', '20:00–22:00'];
+
+  // Букеты. tone — цвет, в который плавно окрашивается фон страницы, пока букет в центре экрана.
+  // pos — какую часть фото показывать в карточке.
+  const BOUQUETS = [
+    { name: 'Розовые розы', img: 'roses.jpg', price: 4200, tags: ['Без повода', 'День рождения', 'Свадьба'], tone: '#f3cdd5', pos: '50% 82%', text: 'Крупные и кустовые розы с зеленью. Около 25 стеблей.' },
+    { name: 'Пионы в коробке', img: 'peonies.jpg', price: 7500, tags: ['День рождения', 'Без повода', 'Свадьба'], tone: '#ecd5e6', pos: '50% 40%', text: 'Розовые пионы в круглой коробке, перевязаны жемчужной нитью.' },
+    { name: 'Тюльпаны, 35 штук', img: 'tulips.jpg', price: 5400, tags: ['Без повода', 'День рождения'], tone: '#f6c8c1', pos: '50% 40%', text: 'Махровые тюльпаны в оливковой бумаге. Стоят около недели.' },
+    { name: 'Зефирные цветы', img: 'zefir.jpg', price: 2900, tags: ['Съедобные', 'День рождения'], tone: '#ecd3e0', pos: '50% 55%', text: 'Девять цветков из зефира в круглой коробке. Можно есть.' },
+    { name: 'Букет невесты', img: 'wedding.jpg', price: 6800, tags: ['Свадьба'], tone: '#f6e3c8', pos: '50% 50%', text: 'Кремовые и розовые розы с гипсофилой. Подгоним под платье.' },
+    { name: 'Осенний микс', img: 'autumn.jpg', price: 4900, tags: ['Без повода', 'День рождения'], tone: '#f4dca2', pos: '50% 50%', text: 'Георгины, астры и очиток. Плотный и яркий.' },
+    { name: 'Пионы, 9 штук', img: 'peony-bouquet.jpg', price: 5800, tags: ['День рождения', 'Без повода'], tone: '#f0d6dc', pos: '45% 55%', text: 'Девять розовых пионов в бумаге цвета пудры, с открыткой. Сезонные, бывают не всегда.' },
+    { name: 'Альстромерия', img: 'alstro.jpg', price: 3200, tags: ['Без повода'], tone: '#dbe6d1', pos: '50% 28%', text: 'Пятнадцать стеблей розовой и белой альстромерии. Стоит до двух недель.' }
+  ];
+  const FILTERS = ['Все', 'День рождения', 'Свадьба', 'Без повода', 'Съедобные'];
+
+  /* ============================================================
+     Дальше «движок» сайта. Если не уверены, лучше не трогать.
+     ============================================================ */
+  const $ = function (s, r) { return (r || document).querySelector(s); };
+  const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+
+  $$('[data-tel]').forEach(function (a) { a.href = PHONE_TEL; });
+  $$('[data-tg]').forEach(function (a) { a.href = TG_LINK; });
+
+  function moscow() {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+    return { date: o.year + '-' + o.month + '-' + o.day, mins: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+
+  // 1. Каталог и фильтры
+  const grid = $('#grid'), filtersEl = $('#filters'), emptyEl = $('#empty');
+  const cards = BOUQUETS.map(function (b, i) {
+    const el = document.createElement('article');
+    el.className = 'card reveal';
+    el.style.setProperty('--d', (i % 4) * 0.08 + 's');
+    el.dataset.tone = b.tone;
+    el._tags = b.tags;
+    el.innerHTML =
+      '<div class="card-img"><img src="img/' + b.img + '" width="900" height="1125" loading="lazy" alt="Букет «' + b.name + '»" style="object-position:' + b.pos + '"></div>' +
+      '<div class="card-body"><h3>' + b.name + '</h3><p>' + b.text + '</p>' +
+      '<div class="card-foot"><span class="price">' + rub(b.price) + '</span>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-order="' + b.name + '">Заказать</button></div></div>';
+    grid.appendChild(el);
+    return el;
+  });
+  const viewEl = $('#view');
+  function setView(v) {
+    grid.classList.toggle('tiles', v === 'tiles');
+    $$('button', viewEl).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === v ? 'true' : 'false'); });
+    try { localStorage.setItem('pion-view', v); } catch (e) {}
+    try { scheduleTone(); } catch (e) {}
+  }
+  $$('button', viewEl).forEach(function (x) { x.addEventListener('click', function () { setView(x.getAttribute('data-v')); }); });
+  let savedView = 'tiles'; try { savedView = localStorage.getItem('pion-view') || 'tiles'; } catch (e) {}
+  setView(savedView === 'list' ? 'list' : 'tiles');
+  let fTok = 0;
+  function applyFilter(f) {
+    const tok = ++fTok;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cards.forEach(function (card) { card.getAnimations().forEach(function (a) { a.cancel(); }); card.classList.add('in'); card.classList.remove('out'); });
+    const want = cards.map(function (card) { return f === 'Все' || card._tags.indexOf(f) !== -1; });
+    const shown = want.filter(Boolean).length;
+    emptyEl.style.display = shown ? 'none' : 'block';
+    const leaving = cards.filter(function (c, i) { return !c.hidden && !want[i]; });
+    function second() {
+      if (tok !== fTok) return;
+      const stay = cards.filter(function (c, i) { return !c.hidden && want[i]; });
+      const first = stay.map(function (c) { return c.getBoundingClientRect(); });
+      leaving.forEach(function (c) { c.hidden = true; c.style.opacity = ''; });
+      const entering = cards.filter(function (c, i) { return c.hidden && want[i]; });
+      entering.forEach(function (c) { c.hidden = false; });
+      if (!reduce) {
+        stay.forEach(function (c, i) {
+          const r = c.getBoundingClientRect(), dx = first[i].left - r.left, dy = first[i].top - r.top;
+          if (dx || dy) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,.7,.2,1)' });
+        });
+        entering.forEach(function (c, i) {
+          c.animate([{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 120 + i * 60, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' });
+        });
+      }
+      try { scheduleTone(); } catch (e) {}
+    }
+    if (reduce || !leaving.length) { second(); return; }
+    leaving.forEach(function (c) {
+      const an = c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 260, easing: 'ease', fill: 'forwards' });
+    });
+    setTimeout(second, 270);
+  }
+  let activeFilter = 'Все';
+  FILTERS.forEach(function (f) {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = f; c.setAttribute('aria-pressed', f === 'Все' ? 'true' : 'false');
+    c.addEventListener('click', function () {
+      activeFilter = f;
+      $$('.chip', filtersEl).forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      applyFilter(f);
+      scheduleTone();
+    });
+    filtersEl.appendChild(c);
+  });
+
+  // 2. Появление при прокрутке
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+
+  // 3. Лепестки на первом экране
+  const petals = $('#petals');
+  if (petals && !reduced) {
+    for (let i = 0; i < 9; i++) {
+      const s = document.createElement('span');
+      s.style.setProperty('--x', (6 + i * 11 + (i % 3) * 3) + '%');
+      s.style.setProperty('--s', (11 + (i * 5) % 9) + 'px');
+      s.style.setProperty('--t', (16 + (i * 3) % 9) + 's');
+      s.style.setProperty('--d', (-i * 2.3) + 's');
+      petals.appendChild(s);
+    }
+  }
+
+  // 4. Меню на телефоне
+  const burger = $('#burger'), drawer = $('#drawer');
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('lock', open);
+  }
+  burger.addEventListener('click', function () { setDrawer(!drawer.classList.contains('open')); });
+  $$('a, button', drawer).forEach(function (el) { el.addEventListener('click', function () { setDrawer(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+
+  // 5. Подсветка текущего раздела в меню
+  const spyIds = ['catalog', 'about', 'contacts'];
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        $$('.nav a, .quick a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    spyIds.forEach(function (id) { const s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  // 5b. Декор: логотип-цветок, ветви на фоне, лента, заголовки по словам
+  const bgEl = $('#bg');
+  const BLOOM = (function () {
+    const big = [[0, 'M20 21C11 17 12 7 20 3C28 7 29 17 20 21Z', '#d46a89'], [72, 'M20 21C12 16 11 8 19 3C27 6 30 15 20 21Z', '#e3869f'], [144, 'M20 21C11 18 13 8 21 4C28 8 28 17 20 21Z', '#d46a89'], [216, 'M20 21C12 17 12 7 20 3C29 6 28 16 20 21Z', '#ec9bb1'], [288, 'M20 21C11 16 13 8 20 4C27 7 29 16 20 21Z', '#e3869f']];
+    const small = ['#f3b3c4', '#f7c6d3', '#f3b3c4', '#f9d3dd', '#f7c6d3'];
+    let g = '';
+    big.forEach(function (b, i) { g += '<g transform="rotate(' + b[0] + ' 20 21)"><path class="pt" style="--i:' + i + '" d="' + b[1] + '" fill="' + b[2] + '"/></g>'; });
+    big.forEach(function (b, i) { g += '<g transform="rotate(' + (b[0] + 36) + ' 20 21) translate(20 21) scale(.6) translate(-20 -21)"><path class="pt" style="--i:' + (i + 5) + '" d="' + b[1] + '" fill="' + small[i] + '"/></g>'; });
+    g += '<circle class="pt" style="--i:10" cx="20" cy="21" r="2.1" fill="#e8b24f"/>';
+    [[20, 18.2], [22.4, 19.6], [22.2, 22.5], [19.6, 23.5], [17.7, 21.6], [18, 19]].forEach(function (c) { g += '<circle class="pt" style="--i:11" cx="' + c[0] + '" cy="' + c[1] + '" r=".75" fill="#b9792a"/>'; });
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#rough)">' + g + '</g></svg>';
+  })();
+  $$('.wm-o').forEach(function (el) { el.innerHTML = BLOOM; });
+
+  function leaves(seed) {
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const y = 40 + i * 78 + ((i * 37 + seed * 13) % 34), x = 30 + ((i * 53 + seed * 7) % 120);
+      const a = -78 + ((i * 47 + seed * 20) % 70) + (i % 2 ? -52 : 26), sc = 0.8 + ((i * 29) % 8) / 10;
+      out.push('<path transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + sc.toFixed(2) + ')" d="M0 0C22 -30 76 -34 108 -6C78 28 24 30 0 0Z" fill-opacity="' + (0.1 + ((i * 13) % 7) / 40).toFixed(3) + '"/>');
+    }
+    return '<svg viewBox="0 0 300 800" preserveAspectRatio="xMidYMax meet" fill="currentColor" aria-hidden="true"><g filter="url(#wash)">' + out.join('') + '</g></svg>';
+  }
+  const botany = $('#botany');
+  botany.innerHTML = '<div class="br l">' + leaves(1) + '</div><div class="br r">' + leaves(4) + '</div>';
+
+  function splitWords(el) {
+    let i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(el);
+    el.classList.add('split');
+  }
+  $$('.hero h1, .sec-head h2, .about-text h2').forEach(splitWords);
+
+  const heroArt = $('.hero-art');
+  function setBlobs(tone) {
+    const t = hex(tone);
+    function lerpC(b, k) { return 'rgb(' + t.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(',') + ')'; }
+    bgEl.style.setProperty('--c1', lerpC([236, 130, 165], .5));
+    bgEl.style.setProperty('--c2', lerpC([140, 182, 130], .45));
+    bgEl.style.setProperty('--c3', lerpC([252, 222, 150], .5));
+  }
+
+  // 6. Фон плавно подстраивается под раздел и букет в центре экрана
+  const CREAM = [251, 246, 241];
+  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mixTone(h) {
+    const t = hex(h), k = 0.62;
+    return 'rgb(' + t.map(function (v, i) { return Math.round(CREAM[i] * (1 - k) + v * k); }).join(',') + ')';
+  }
+  const toneSections = $$('section[data-tone]');
+  let lastTone = '', ticking = false;
+  function pickTone() {
+    ticking = false;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    bgEl.style.setProperty('--sp', maxY > 0 ? Math.min(1, Math.max(0, window.scrollY / maxY)).toFixed(4) : 0);
+    heroArt.style.setProperty('--p', Math.min(1, window.scrollY / 720).toFixed(3));
+    const cy = window.innerHeight * 0.5, cx = window.innerWidth * 0.5;
+    let best = null;
+    cards.forEach(function (card) {
+      if (card.hidden) return;
+      const r = card.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const d = Math.abs((r.top + r.bottom) / 2 - cy) + Math.abs((r.left + r.right) / 2 - cx) * 0.02;
+      if (Math.abs((r.top + r.bottom) / 2 - cy) < r.height * 0.55 && (!best || d < best.d)) best = { d: d, t: card.dataset.tone };
+    });
+    let tone = best && best.t;
+    if (!tone) {
+      toneSections.forEach(function (s) { const r = s.getBoundingClientRect(); if (r.top <= cy && r.bottom > cy) tone = s.dataset.tone; });
+    }
+    tone = tone || toneSections[0].dataset.tone;
+    if (tone !== lastTone) { lastTone = tone; document.body.style.backgroundColor = mixTone(tone); setBlobs(tone); }
+  }
+  function scheduleTone() { if (!ticking) { ticking = true; requestAnimationFrame(pickTone); } }
+  window.addEventListener('scroll', scheduleTone, { passive: true });
+  window.addEventListener('resize', scheduleTone);
+  pickTone();
+
+  // 7. Открыто или закрыто (московское время)
+  const statusEl = $('#status');
+  function updateStatus() {
+    const h = Math.floor(moscow().mins / 60), open = h >= OPEN_HOUR && h < CLOSE_HOUR;
+    statusEl.className = 'status ' + (open ? 'open' : 'closed');
+    statusEl.textContent = open ? 'Сейчас открыто, до ' + CLOSE_HOUR + ':00' : 'Сейчас закрыто, откроемся в ' + OPEN_HOUR + ':00';
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  // 8. Копирование адреса
+  const copyBtn = $('#copy-addr');
+  copyBtn.addEventListener('click', function () {
+    const txt = 'Москва, Большая Садовая, 8';
+    function done() { copyBtn.textContent = 'Скопировано'; setTimeout(function () { copyBtn.textContent = 'Скопировать адрес'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
+  });
+
+  // 9. Окно заказа: заявка уходит на order.php, а он присылает её в Telegram
+  const dlg = $('#order'), form = $('#order-form'), selB = $('#o-bouquet'), dateEl = $('#o-date'), slotEl = $('#o-slot');
+  const msg = $('#order-msg'), sendBtn = $('#order-send');
+  BOUQUETS.forEach(function (b) { const o = document.createElement('option'); o.value = b.name; o.textContent = b.name + ', ' + rub(b.price); selB.appendChild(o); });
+  const other = document.createElement('option'); other.value = 'Другой, расскажу по телефону'; other.textContent = 'Другой, расскажу по телефону'; selB.appendChild(other);
+
+  function fillSlots() {
+    const now = moscow(), isToday = dateEl.value === now.date, keep = slotEl.value;
+    slotEl.innerHTML = '';
+    SLOTS.forEach(function (s) {
+      const start = parseInt(s, 10) * 60;
+      if (isToday && start < now.mins + 120) return;
+      const o = document.createElement('option'); o.value = s; o.textContent = s; slotEl.appendChild(o);
+    });
+    if (!slotEl.options.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'на сегодня уже нет'; slotEl.appendChild(o); }
+    else if (keep) slotEl.value = keep;
+  }
+  dateEl.addEventListener('change', fillSlots);
+
+  function openOrder(name) {
+    if (typeof dlg.showModal !== 'function') { window.location.href = PHONE_TEL; return; }
+    const now = moscow();
+    dateEl.min = now.date;
+    if (!dateEl.value || dateEl.value < now.date) {
+      dateEl.value = now.date;
+      if (now.mins + 120 > 20 * 60) { const d = new Date(now.date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); dateEl.value = d.toISOString().slice(0, 10); }
+    }
+    fillSlots();
+    if (name) selB.value = name;
+    dlg.classList.remove('sent'); msg.textContent = ''; sendBtn.disabled = false;
+    if (!dlg.open) dlg.showModal();
+  }
+  $$('dialog.info').forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    $('[data-close]', d).addEventListener('click', function () { d.close(); });
+  });
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest ? e.target : null;
+    if (!t) return;
+    const inf = t.closest('[data-info]');
+    if (inf) {
+      e.preventDefault();
+      const d = document.getElementById('info-' + inf.getAttribute('data-info'));
+      if (d && typeof d.showModal === 'function' && !d.open) d.showModal();
+      return;
+    }
+    const b = t.closest('[data-order]');
+    if (b) { e.preventDefault(); $$('dialog.info[open]').forEach(function (d) { d.close(); }); openOrder(b.getAttribute('data-order')); }
+  });
+  function closeOrder() { if (dlg.open) dlg.close(); }
+  $('#order-close').addEventListener('click', closeOrder);
+  $('#order-ok').addEventListener('click', closeOrder);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeOrder(); });
+
+  function fail(text) {
+    msg.innerHTML = '';
+    msg.appendChild(document.createTextNode(text + ' Позвоните нам: '));
+    const a = document.createElement('a'); a.href = PHONE_TEL; a.textContent = '+7 (495) 000-24-24';
+    msg.appendChild(a); msg.appendChild(document.createTextNode(' или напишите в '));
+    const t = document.createElement('a'); t.href = TG_LINK; t.target = '_blank'; t.rel = 'noopener'; t.textContent = 'Telegram';
+    msg.appendChild(t); msg.appendChild(document.createTextNode('.'));
+    sendBtn.disabled = false;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (String(f.get('name') || '').trim().length < 2) { msg.textContent = 'Как вас зовут?'; return; }
+    if (String(f.get('phone') || '').replace(/\D/g, '').length < 10) { msg.textContent = 'Проверьте номер телефона.'; return; }
+    if (!f.get('date') || !f.get('slot')) { msg.textContent = 'Выберите дату и интервал доставки.'; return; }
+    if (String(f.get('address') || '').trim().length < 5) { msg.textContent = 'Укажите адрес доставки.'; return; }
+    msg.textContent = ''; sendBtn.disabled = true;
+    const ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    (/github\.io$|^localhost$/.test(location.hostname) && !/[?&]live=1/.test(location.search) ? new Promise(function (r) { setTimeout(function () { r({ json: function () { return Promise.resolve({ ok: true }); } }); }, 800); }) : fetch('order.php', { method: 'POST', body: f, signal: ctrl.signal }))
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (d && d.ok) { dlg.classList.add('sent'); form.reset(); }
+        else fail((d && d.error) || 'Не получилось отправить заказ.');
+      })
+      .catch(function () { clearTimeout(timer); fail('Не получилось отправить заказ.'); });
+  });
+})();
+</script>

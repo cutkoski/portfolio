@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Портфолио — сайты для малого бизнеса</title>
+<meta name="description" content="Демо-сайты для малого бизнеса: кофейня и цветочный магазин.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap">
+<style>
+:root{--bg:#f6f3ee;--ink:#1f1d1a;--mute:#6b665e;--line:#e2dcd2;--card:#fff;--ac:#1f1d1a}
+@media(prefers-color-scheme:dark){:root{--bg:#161513;--ink:#f1ede6;--mute:#a49e94;--line:#2b2825;--card:#1f1d1a;--ac:#f1ede6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;padding:0 max(18px,env(safe-area-inset-left)) 40px}
+.w{max-width:1040px;margin:0 auto}
+header{padding:64px 0 34px}
+.tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:12px 0 16px;text-wrap:balance}
+header p{max-width:56ch;color:var(--mute);margin:0}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){a.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(0,0,0,.4)}}
+.shot{position:relative;aspect-ratio:16/10;background:#ddd;overflow:hidden}
+.shot img.d{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot img.m{position:absolute;right:16px;bottom:-24px;width:24%;border-radius:14px;border:4px solid var(--card);box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.bd{padding:22px 22px 24px}
+.bd h2{margin:0 0 6px;font-size:24px}
+.bd p{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.go{font-weight:600}
+.about{margin-top:44px;display:grid;gap:10px;color:var(--mute);font-size:15px}
+.about b{color:var(--ink)}
+footer{margin-top:40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="w">
+<header><div class="tag">Портфолио · веб-разработка</div><h1>Сайты для малого бизнеса</h1><p>Демонстрационные проекты: адаптивные одностраничные сайты с каталогом, формой заявки и аккуратной анимацией. Сделаны с нуля вместе с ИИ-ассистентом.</p></header>
+<div class="grid">
+<a class="card" href="kofeynya/"><div class="shot"><img class="d" src="shots/kofeynya.jpg" alt="Сайт кофейни Warm"><img class="m" src="shots/kofeynya-m.jpg" alt=""></div><div class="bd"><h2>Кофейня «Warm»</h2><p>Меню с вкладками, бронирование столика, выезжающее меню на телефоне.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>адаптив</span></div><span class="go">Открыть сайт →</span></div></a>
+<a class="card" href="pion/"><div class="shot"><img class="d" src="shots/pion.jpg" alt="Сайт цветочного магазина Пион"><img class="m" src="shots/pion-m.jpg" alt=""></div><div class="bd"><h2>Цветочный магазин «Пион»</h2><p>Каталог букетов с фильтрами и переключением «плитки / лента», оформление заказа.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>анимации</span></div><span class="go">Открыть сайт →</span></div></a>
+</div>
+<div class="about"><div><b>Что умею:</b> вёрстка по макету или идее, мобильная версия, формы, фильтры и каталоги, подключение заявок в Telegram.</div><div><b>Как связаться:</b> добавьте сюда почту или Telegram.</div></div>
+<footer>Все компании, цены и тексты на сайтах вымышлены, формы в демо ничего не отправляют.</footer>
+</div></body></html>
