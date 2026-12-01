@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Стоматология «Лазурит»</title>
+<meta name="description" content="Стоматологическая клиника на проспекте Ветеранов: лечение, гигиена, протезирование, имплантация, детская стоматология.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{--blue:#0b5cad;--blue-d:#08407a;--navy:#0a2a4a;--tint:#eaf3fb;--tint2:#f5f9fd;--line:#d6e3f0;--ink:#12263a;--mute:#51657a;--ok:#1d7a4a;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 'Golos Text',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:76px}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.2;color:var(--navy);text-wrap:balance}
+.w{max-width:1160px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+/* top info bar */
+.info{background:var(--navy);color:#cfe0f1;font-size:14px}
+.info .w{display:flex;gap:6px 24px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.info b{color:#fff;font-weight:600}
+.info a{color:#fff;text-decoration:none}
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+header .bar{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);min-width:0}
+.logo svg{flex:none}
+.logo b{display:block;font-size:19px;line-height:1.1;font-weight:700}
+.logo small{display:block;font-size:12.5px;color:var(--mute);line-height:1.2}
+nav.d{margin-left:auto;display:none;gap:2px}
+nav.d a{white-space:nowrap;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}
+nav.d a.on{background:var(--tint);color:var(--blue-d)}
+.hphone{display:none;text-align:right;line-height:1.2;white-space:nowrap}
+.hphone a{font-weight:700;font-size:18px;color:var(--navy);text-decoration:none;display:block}
+.hphone small{color:var(--mute);font-size:12.5px}.logo small{white-space:nowrap}
+.burger{margin-left:auto;width:46px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+@media(min-width:960px){nav.d{display:flex}.hphone{display:block}.burger{display:none}header .bar{gap:22px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;background:var(--blue);color:#fff;font:600 17px 'Golos Text',sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.o{background:#fff;color:var(--blue-d);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15.5px}
+@media(hover:hover){.btn:hover{background:var(--blue-d)}.btn.o:hover{background:var(--tint)}.cardlk:hover{border-color:var(--blue)}}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7fb4ea;outline-offset:2px}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:70;display:none}
+.drawer.open{display:block}
+.drawer .sh{position:absolute;inset:0;background:rgba(10,42,74,.5)}
+.drawer .pn{position:absolute;top:0;right:0;bottom:0;width:min(88vw,340px);background:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto}
+.drawer .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tint);color:var(--navy);font-size:26px;cursor:pointer}
+.drawer ul{list-style:none;margin:58px 0 18px;padding:0}
+.drawer li a{display:block;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:19px;font-weight:500;color:var(--ink)}
+.drawer .ph{font-size:20px;font-weight:700;display:block;margin:16px 0 14px;text-decoration:none;color:var(--navy)}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--tint2),#fff)}
+.hero .w{display:grid;gap:28px;padding-top:34px;padding-bottom:40px}
+.hero h1{font-size:clamp(30px,6.2vw,50px);font-weight:700;letter-spacing:-.01em}
+.hero p.lead{font-size:19px;color:var(--mute);margin:16px 0 22px;max-width:48ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border-radius:18px;overflow:hidden;background:var(--tint);aspect-ratio:4/4.4}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+@media(min-width:900px){.hero .w{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:56px;padding-bottom:60px;gap:48px}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.fact{border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.fact b{display:block;font-size:22px;color:var(--navy)}
+.fact span{font-size:14.5px;color:var(--mute);line-height:1.3;display:block}
+@media(min-width:700px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* sections */
+section.s{padding:48px 0 4px}
+.eyebrow{font-weight:600;font-size:14px;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:clamp(25px,4.4vw,36px);font-weight:700;margin:6px 0 10px;letter-spacing:-.005em}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.grid.five{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}@media(min-width:1100px){.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.cardlk{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.card .im{aspect-ratio:16/10;background:var(--tint);overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px 18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card .more{display:inline-block;margin-top:10px;font-weight:600;font-size:15.5px;color:var(--blue)}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--tint2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:4px;color:var(--navy)}
+.steps span{color:var(--mute);font-size:15.5px}
+.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.why div{padding:18px;border-radius:14px;background:var(--tint)}
+.why b{display:block;font-size:18px;margin-bottom:4px;color:var(--navy)}
+.why span{color:var(--mute);font-size:15.5px}
+.two{display:grid;gap:26px}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;align-items:center}}
+.two img{border-radius:16px;width:100%}
+/* doctors */
+.doc .ph{aspect-ratio:4/5;background:var(--tint);overflow:hidden}
+.doc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.doc .tx{padding:16px 18px 20px}
+.doc h3{font-size:19px}
+.doc .role{color:var(--blue-d);font-weight:600;font-size:15px;margin:3px 0 8px}
+.doc p{margin:0;color:var(--mute);font-size:15px}
+/* prices */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:500 15.5px 'Golos Text',sans-serif;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pg{margin-bottom:22px;scroll-margin-top:90px}
+.pg h3{font-size:21px;margin-bottom:10px}
+.pt{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pr{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line);align-items:baseline}
+.pr:last-child{border-bottom:0}
+.pr:nth-child(even){background:var(--tint2)}
+.pr span{min-width:0}
+.pr b{white-space:nowrap;color:var(--navy);font-weight:600}
+.note{background:var(--tint);border-radius:10px;padding:12px 16px;color:var(--mute);font-size:14.5px;margin:18px 0}
+/* faq */
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1;color:var(--blue)}
+details[open] summary:after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--mute)}
+/* cta */
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:28px 22px;margin:48px 0 0;display:grid;gap:16px}
+.cta h2{color:#fff;margin:0}
+.cta p{margin:0;color:#bcd2e8}
+.cta .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+@media(hover:hover){.cta .btn.o:hover{background:rgba(255,255,255,.12)}}
+@media(min-width:860px){.cta{grid-template-columns:1.3fr 1fr;align-items:center;padding:34px 38px}.cta .btns{justify-content:flex-end}}
+/* contacts */
+dl.req{margin:0;display:grid;gap:14px}
+dl.req dt{font-size:13.5px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+dl.req dd{margin:2px 0 0;font-size:18px;font-weight:500}
+dl.req dd a{text-decoration:none;color:var(--navy);font-weight:700}
+.map{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1d2733}
+.map img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 50%}
+.map a{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;color:var(--navy);text-decoration:none;font-weight:600;border-radius:10px;padding:12px 14px;text-align:center}
+.crumb{font-size:14px;color:var(--mute);padding-top:22px}
+.crumb a{text-decoration:none}
+.page h1{font-size:clamp(28px,5.4vw,42px);font-weight:700;margin:10px 0 10px}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li:before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+/* footer */
+footer{margin-top:56px;background:var(--tint);border-top:1px solid var(--line);padding:30px 0 36px;font-size:14.5px;color:var(--mute)}
+footer .w{display:grid;gap:10px}
+footer b{color:var(--navy)}
+footer .warn{border:1.5px solid var(--navy);border-radius:8px;padding:10px 14px;color:var(--navy);font-weight:600;font-size:14.5px}
+/* sticky mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:48px;padding:0 10px}
+@media(min-width:960px){.mbar{display:none}body{padding-bottom:0}}
+/* dialog */
+dialog{border:0;padding:0;border-radius:16px;width:min(94vw,520px);max-height:92vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(10,42,74,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px}
+.dh h3{font-size:22px}
+.dx{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font-size:24px;color:var(--navy);cursor:pointer}
+form.f{padding:6px 20px 22px;display:grid;gap:14px}
+.f label{font-weight:500;font-size:15px;display:grid;gap:6px}
+.f input,.f select,.f textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:48px}
+.f textarea{min-height:80px;resize:vertical}
+.f .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.f .chk input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none}
+.f .msg{color:#b3261e;font-size:14.5px;min-height:1.2em}
+.sent{padding:30px 22px 34px;text-align:center;display:none}
+dialog.ok .sent{display:block}
+dialog.ok form.f,dialog.ok .dh h3{display:none}
+.sent b{display:block;font-size:22px;color:var(--navy);margin:8px 0}
+.sent .ck{width:64px;height:64px;border-radius:50%;background:#e3f4ea;color:var(--ok);display:grid;place-items:center;margin:0 auto 8px;font-size:34px}
+.pad{padding-bottom:6px}
+</style></head><body>
+
+<div class="info"><div class="w"><span id="today"><b>Работаем сегодня с 9:00 до 21:00</b></span><span>пр. Ветеранов, 13, Санкт-Петербург</span></div></div>
+<header class="top"><div class="w bar">
+ <a class="logo" href="#glavnaya" aria-label="Лазурит, на главную">
+  <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#0b5cad"/><path d="M21 12.500c-2.200-2.600-7.500-2.300-8.800 1.500-.9 2.800.5 5.600 1.300 8.200.8 2.600.9 8.300 3.300 8.300 2.200 0 1.800-4.600 2.700-6.800.4-1 1.100-1 1.500 0 .9 2.200.5 6.800 2.700 6.800 2.400 0 2.500-5.700 3.300-8.300.8-2.600 2.200-5.400 1.300-8.200-1.300-3.800-6.600-4.100-8.800-1.500z" fill="#fff"/></svg>
+  <span><b>Лазурит</b><small>стоматологическая клиника</small></span></a>
+ <nav class="d" id="dnav" aria-label="Основное меню"></nav>
+ <div class="hphone"><a href="tel:+78120002424">+7 (812) 000-24-24</a><small>ежедневно, кроме воскресенья</small></div>
+ <button class="btn sm hphone" style="display:none" id="hbook" data-book>Записаться</button>
+ <button class="burger" id="bg" aria-label="Открыть меню"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<div class="drawer" id="dr"><div class="sh" id="drs"></div><div class="pn"><button class="x" id="drx" aria-label="Закрыть меню">×</button><ul id="mnav"></ul><a class="ph" href="tel:+78120002424">+7 (812) 000-24-24</a><button class="btn" style="width:100%" data-book>Записаться на приём</button></div></div>
+
+<main id="app"></main>
+
+<footer><div class="w">
+ <b>Стоматологическая клиника «Лазурит»</b>
+ <span>198255, Санкт-Петербург, проспект Ветеранов, 13 · +7 (812) 000-24-24 · info@example.com</span>
+ <span>Лицензия на осуществление медицинской деятельности № ЛО-78-01-004217 от 14.03.2019, выдана Комитетом по здравоохранению Санкт-Петербурга.</span>
+ <span class="warn">Имеются противопоказания. Необходима консультация специалиста.</span>
+ <span>Демонстрационный сайт: клиника, врачи, цены и телефон вымышлены.</span>
+</div></footer>
+
+<div class="mbar"><a class="btn o" href="tel:+78120002424">Позвонить</a><button class="btn" data-book>Записаться</button></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh"><h3 id="dt">Запись на приём</h3><button class="dx" id="dx" aria-label="Закрыть">×</button></div>
+ <form class="f" id="form" novalidate>
+  <label>Ваше имя<input name="name" autocomplete="name" placeholder="Например, Ирина"></label>
+  <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></label>
+  <label>Что беспокоит<select name="service"><option>Не знаю, нужна консультация</option><option>Лечение зуба</option><option>Профессиональная чистка</option><option>Удаление зуба</option><option>Протезирование</option><option>Имплантация</option><option>Детская стоматология</option><option>Снимок зубов</option></select></label>
+  <label>Удобное время<input name="when" placeholder="Например, завтра после 18:00"></label>
+  <label class="chk"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных. Администратор перезвонит и уточнит время.</span></label>
+  <div class="msg" id="msg" role="alert"></div>
+  <button class="btn" type="submit">Отправить заявку</button>
+ </form>
+ <div class="sent"><div class="ck">✓</div><b>Заявка принята</b><p style="margin:0 0 16px;color:var(--mute)">Это демо-сайт: данные никуда не отправляются. В настоящей клинике администратор позвонил бы в течение 15 минут.</p><button class="btn o" id="ok">Закрыть</button></div>
+</dialog>
+
+<script>
+var PHONE='+7 (812) 000-24-24';
+var NAV=[['glavnaya','Главная'],['uslugi','Услуги и цены'],['vrachi','Врачи'],['o-klinike','О клинике'],['kontakty','Контакты']];
+var PRICES=[
+ {id:'diag',t:'Диагностика',i:[['Осмотр и консультация врача','бесплатно'],['Панорамный снимок (ОПТГ)','1 200 ₽'],['Прицельный снимок','400 ₽'],['План лечения с расчётом стоимости','бесплатно']]},
+ {id:'ter',t:'Лечение зубов',i:[['Лечение кариеса (одна поверхность), с пломбой','4 500 ₽'],['Лечение пульпита, один канал','7 500 ₽'],['Художественная реставрация зуба','6 500 ₽'],['Лечение под местной анестезией','включено']]},
+ {id:'gig',t:'Гигиена и отбеливание',i:[['Профессиональная чистка (ультразвук и Air Flow)','5 500 ₽'],['Фторирование эмали','1 500 ₽'],['Отбеливание зубов','12 000 ₽']]},
+ {id:'hir',t:'Удаление зубов',i:[['Удаление зуба, простое','2 500 ₽'],['Удаление зуба, сложное','5 000 ₽'],['Удаление зуба мудрости','6 000 ₽']]},
+ {id:'ort',t:'Протезирование',i:[['Металлокерамическая коронка','14 000 ₽'],['Циркониевая коронка','24 000 ₽'],['Съёмный протез','от 35 000 ₽']]},
+ {id:'imp',t:'Имплантация',i:[['Установка импланта (без коронки)','от 38 000 ₽'],['Консультация имплантолога','бесплатно']]},
+ {id:'det',t:'Детская стоматология',i:[['Осмотр ребёнка','бесплатно'],['Лечение молочного зуба','3 500 ₽'],['Герметизация фиссур','2 500 ₽'],['Гигиена полости рта','2 500 ₽']]}];
+var DOCS=[['doc1','Иванова Елена Сергеевна','Главный врач, стоматолог-терапевт','Стаж 15 лет. Лечение кариеса и пульпита, эстетическая реставрация.'],['doc2','Соколов Андрей Павлович','Хирург-имплантолог','Стаж 12 лет. Удаление зубов, имплантация, костная пластика.'],['doc3','Морозова Ольга Викторовна','Детский стоматолог','Стаж 9 лет. Лечение детей с 3 лет, профилактика, герметизация.']];
+var FAQ=[['Больно ли лечить зубы?','Лечение проводится под современной местной анестезией. Перед уколом врач наносит обезболивающий гель. Если вы боитесь, скажите об этом врачу: он объяснит каждый шаг.'],['Как подготовиться к первому визиту?','Специально готовиться не нужно. Почистите зубы, возьмите паспорт и, если есть, прежние снимки и выписки. Если принимаете лекарства постоянно, сообщите врачу.'],['Сколько стоит лечение, и можно ли узнать заранее?','После осмотра врач составит план лечения и назовёт итоговую стоимость до начала работы. Цена не меняется без вашего согласия.'],['Принимаете ли вы детей?','Да, детский врач принимает с 3 лет. Первый осмотр ребёнка бесплатный и проходит без лечения, чтобы малыш привык к кабинету.'],['Что делать, если зуб заболел вечером?','Позвоните нам в рабочее время: по возможности найдём ближайшее окно для срочного приёма в тот же день.']];
+var $=function(s){return document.querySelector(s)},app=$('#app');
+function crumb(t){return '<div class="crumb"><a href="#glavnaya">Главная</a> / '+t+'</div>'}
+function cta(){return '<div class="cta"><div><h2>Запишитесь на бесплатный осмотр</h2><p>Врач осмотрит зубы, ответит на вопросы и составит план лечения с точной стоимостью.</p></div><div class="btns"><button class="btn" data-book>Записаться</button><a class="btn o" href="tel:+78120002424">'+PHONE+'</a></div></div>'}
+function faq(){return FAQ.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')}
+function doc(d){return '<article class="card doc"><div class="ph"><img src="img/'+d[0]+'.jpg" alt="'+d[1]+'" loading="lazy"></div><div class="tx"><h3>'+d[1]+'</h3><div class="role">'+d[2]+'</div><p>'+d[3]+'</p></div></article>'}
+function prices(list){return list.map(function(g){return '<div class="pg" id="p-'+g.id+'"><h3>'+g.t+'</h3><div class="pt">'+g.i.map(function(r){return '<div class="pr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div></div>'}).join('')}
+function mapBox(){return '<div class="map"><img src="img/map.jpg" alt="Схема проезда: проспект Ветеранов, 13" loading="lazy"><a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%82%D0%B5%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%2C%2013" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>'}
+var V={
+glavnaya:function(){return '<section class="hero"><div class="w"><div><div class="eyebrow">Санкт-Петербург · пр. Ветеранов, 13</div><h1 style="margin-top:8px">Лечим зубы бережно и без сюрпризов в цене</h1><p class="lead">Современная стоматология для взрослых и детей. Сначала осмотр и понятный план лечения, потом работа. Всё по согласованной цене.</p><div class="btns"><button class="btn" data-book>Записаться на приём</button><a class="btn o" href="#uslugi">Услуги и цены</a></div><div class="facts"><div class="fact"><b>0 ₽</b><span>осмотр и консультация</span></div><div class="fact"><b>с 3 лет</b><span>принимаем детей</span></div><div class="fact"><b>6 дней</b><span>в неделю</span></div><div class="fact"><b>1 год</b><span>гарантия на пломбы</span></div></div></div><figure><img src="img/doctors.jpg" alt="Врачи показывают пациенту снимок зубов"></figure></div></section>'
++'<div class="w"><section class="s"><div class="eyebrow">Услуги</div><h2>Чем мы можем помочь</h2><p class="sub">Основные направления. Полный список с ценами в разделе «Услуги и цены».</p><div class="grid five">'
++[['mirror.jpg','Лечение зубов','Кариес, пульпит, реставрация. Под местной анестезией.','ter'],['brush.jpg','Гигиена и отбеливание','Профессиональная чистка, фторирование, уход за зубами.','gig'],['xray.jpg','Диагностика','Панорамный снимок и осмотр. План лечения с ценой.','diag'],['child.jpg','Детская стоматология','Детский врач, мягкий подход, приём с 3 лет.','det'],['lamp.jpg','Протезирование и имплантация','Коронки, протезы, установка имплантов.','ort']].map(function(c){return '<a class="card cardlk" href="#uslugi-'+c[3]+'"><div class="im"><img src="img/'+c[0]+'" alt="" loading="lazy"></div><div class="bd"><h3>'+c[1]+'</h3><p>'+c[2]+'</p><span class="more">Цены →</span></div></a>'}).join('')
++'</div></section>'
++'<section class="s"><div class="eyebrow">Как это проходит</div><h2>Первый визит: четыре шага</h2><ol class="steps"><li><b>Запись</b><span>Позвоните или оставьте заявку. Подберём удобное время.</span></li><li><b>Осмотр</b><span>Врач осмотрит зубы и при необходимости сделает снимок.</span></li><li><b>План и цена</b><span>Объясним, что и зачем лечить, назовём стоимость до начала.</span></li><li><b>Лечение</b><span>Работаем под обезболиванием, после приёма даём рекомендации.</span></li></ol></section>'
++'<section class="s"><div class="eyebrow">Почему к нам</div><h2>Что для нас важно</h2><div class="why"><div><b>Понятные цены</b><span>Итоговая стоимость называется до начала лечения и не меняется без вашего согласия.</span></div><div><b>Без боли</b><span>Современная анестезия, внимательные врачи, спокойная обстановка.</span></div><div><b>Стерильность</b><span>Инструменты проходят обработку и упаковываются в крафт-пакеты. Одноразовые перчатки и маски.</span></div><div><b>Гарантия</b><span>На работы действует гарантия. Условия врач объяснит перед лечением.</span></div></div></section>'
++'<section class="s"><div class="eyebrow">Врачи</div><h2>Наши специалисты</h2><div class="grid three">'+DOCS.slice(0,3).map(doc).join('')+'</div><p style="margin-top:16px"><a class="btn o" href="#vrachi">Все врачи</a></p></section>'
++'<section class="s"><div class="eyebrow">Вопросы</div><h2>Частые вопросы</h2>'+faq()+'</section>'
++cta()+'</div>'},
+uslugi:function(){return '<div class="w page">'+crumb('Услуги и цены')+'<h1>Услуги и цены</h1><p class="sub">Выберите направление. Цены ориентировочные: точную стоимость врач назовёт после осмотра.</p><div class="tabs" id="tabs"><button class="on" data-t="all">Все</button>'+PRICES.map(function(g){return '<button data-t="'+g.id+'">'+g.t+'</button>'}).join('')+'</div><div id="plist">'+prices(PRICES)+'</div><p class="note">Цены на сайте демонстрационные. Окончательная стоимость определяется после осмотра и согласования плана лечения.</p>'+cta()+'</div>'},
+vrachi:function(){return '<div class="w page">'+crumb('Врачи')+'<h1>Наши врачи</h1><p class="sub">Принимаем ежедневно, кроме воскресенья. Запишитесь к нужному специалисту или к любому свободному врачу.</p><div class="grid three">'+DOCS.map(doc).join('')+'</div>'+cta()+'</div>'},
+'o-klinike':function(){return '<div class="w page">'+crumb('О клинике')+'<h1>О клинике</h1><div class="two"><div><p>«Лазурит» — стоматологическая клиника для всей семьи. Мы лечим взрослых и детей, делаем профессиональную гигиену, протезирование и имплантацию.</p><p>Мы объясняем каждый этап лечения простыми словами и заранее называем стоимость. Приём ведётся по записи, поэтому вам не придётся долго ждать в очереди.</p><ul class="ticks"><li>Современное оборудование и цифровые снимки</li><li>Одноразовые материалы и стерильные инструменты</li><li>Отдельный детский врач</li><li>Просторная приёмная и удобный вход</li></ul></div><img src="img/reception.jpg" alt="Приёмная клиники" loading="lazy"></div>'
++'<section class="s"><h2>Оборудование</h2><div class="two"><img src="img/lamp.jpg" alt="Стоматологическая установка" loading="lazy" style="max-height:520px;object-fit:cover"><div><p>Кабинеты оснащены современными стоматологическими установками с хорошим освещением и цифровым рентгеном. Это позволяет быстро поставить диагноз и показать вам снимок на экране.</p><p>Мы работаем с проверенными материалами и подбираем решение под вашу ситуацию и бюджет.</p></div></div></section>'+cta()+'</div>'},
+kontakty:function(){return '<div class="w page">'+crumb('Контакты')+'<h1>Контакты</h1><div class="two" style="align-items:start"><dl class="req"><div><dt>Телефон</dt><dd><a href="tel:+78120002424">'+PHONE+'</a></dd></div><div><dt>Адрес</dt><dd>198255, Санкт-Петербург, проспект Ветеранов, 13</dd></div><div><dt>Время работы</dt><dd>Пн–Пт 9:00–21:00<br>Сб 10:00–18:00<br>Вс выходной</dd></div><div><dt>Почта</dt><dd>info@example.com</dd></div><div><button class="btn" data-book>Записаться на приём</button></div></dl>'+mapBox()+'</div>'+cta()+'</div>'}
+};
+function route(){
+ var h=location.hash.slice(1)||'glavnaya',sec=null;
+ if(h.indexOf('uslugi-')===0){sec=h.slice(7);h='uslugi'}
+ if(!V[h])h='glavnaya';
+ app.innerHTML=V[h]();
+ document.querySelectorAll('#dnav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+ document.title=(h==='glavnaya'?'':NAV.filter(function(n){return n[0]===h})[0][1]+' — ')+'Стоматология «Лазурит»';
+ closeDr();
+ if(h==='uslugi'){var tabs=$('#tabs');tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var t=b.getAttribute('data-t');document.querySelectorAll('#plist .pg').forEach(function(g){g.hidden=!(t==='all'||g.id==='p-'+t)})});
+  if(sec){var b=tabs.querySelector('[data-t="'+sec+'"]');if(b)b.click()}}
+ window.scrollTo(0,0)}
+$('#dnav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'">'+n[1]+'</a>'}).join('');
+$('#mnav').innerHTML=NAV.map(function(n){return '<li><a href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+function openDr(){$('#dr').classList.add('open')}function closeDr(){$('#dr').classList.remove('open')}
+$('#bg').onclick=openDr;$('#drx').onclick=closeDr;$('#drs').onclick=closeDr;
+var dlg=$('#dlg');
+document.addEventListener('click',function(e){if(e.target.closest('[data-book]')){closeDr();dlg.classList.remove('ok');$('#msg').textContent='';if(dlg.showModal&&!dlg.open)dlg.showModal()}});
+$('#dx').onclick=function(){dlg.close()};$('#ok').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+$('#form').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#msg');
+ if(f.name.value.trim().length<2){m.textContent='Укажите, как к вам обращаться.';return}
+ if(f.phone.value.replace(/\D/g,'').length<10){m.textContent='Проверьте номер телефона.';return}
+ if(!f.agree.checked){m.textContent='Нужно согласие на обработку данных.';return}
+ m.textContent='';dlg.classList.add('ok');f.reset()});
+var d=new Date().getDay(),T=$('#today');T.innerHTML=d===0?'<b>Сегодня выходной</b>, ждём вас в понедельник с 9:00':'<b>Работаем сегодня с '+(d===6?'10:00 до 18:00':'9:00 до 21:00')+'</b>';
+if(window.matchMedia('(min-width:1100px)').matches)$('#hbook').style.display='inline-flex';
+addEventListener('hashchange',route);route();
+</script>
+</body></html>
