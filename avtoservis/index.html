@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Автосервис «Торк» в Краснодаре: калькулятор стоимости ремонта и онлайн-запись.">
+<title>Автосервис «Торк»</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f1f2f4;--card:#fff;--ink:#10161f;--mut:#58626e;--line:#d6dae0;--navy:#0e1a30;--blue:#1b3f9b;--blue2:#16347f;--yel:#f4c20d;--yel2:#ddae00;--ok:#1f7a4d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Roboto Condensed",Arial Narrow,sans-serif;font-weight:800;margin:0;line-height:1.02;text-transform:uppercase;text-wrap:balance;letter-spacing:.005em}
+.wrap{max-width:1180px;margin:0 auto}
+.full{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lbl{font:700 13px/1.2 "Roboto Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:800 28px/1 "Roboto Condensed";letter-spacing:.1em;text-transform:uppercase}
+.logo small{font:500 10px/1 "Roboto Condensed";letter-spacing:.34em;text-transform:uppercase;color:var(--yel);margin-top:3px}
+.nav{display:none;gap:26px}
+.nav a{text-decoration:none;font:700 14px "Roboto Condensed";letter-spacing:.1em;text-transform:uppercase;color:#cfd8e6;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:#fff;border-color:var(--yel)}
+.hr{display:flex;align-items:center;gap:12px}
+.tel{display:none;font:700 18px "Roboto Condensed";text-decoration:none;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--yel);color:var(--ink);border:0;padding:13px 22px;font:700 15px/1 "Roboto Condensed";letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--yel2)}
+.btn.sm{padding:10px 14px;font-size:13px}
+.btn.line{background:transparent;border:2px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.burger{border:1px solid #3a4b6b;background:transparent;width:42px;height:42px;border-radius:2px;display:grid;place-items:center;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:#fff;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.panel{display:none;position:fixed;inset:0;z-index:60;background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));flex-direction:column;overflow-y:auto}
+.panel.on{display:flex;animation:pin .25s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.panel .top{display:flex;justify-content:space-between;align-items:center}
+.panel .x{background:none;border:1px solid #6d86c6;color:#fff;padding:10px 14px;border-radius:2px;cursor:pointer;font:700 13px "Roboto Condensed";letter-spacing:.1em;text-transform:uppercase}
+.panel nav{margin:18px 0}
+.panel nav a{display:block;text-decoration:none;font:800 30px/1.1 "Roboto Condensed";text-transform:uppercase;padding:13px 0;border-bottom:1px solid #3e5fae}
+.panel nav a:active{color:var(--yel)}
+.panel .btn{width:100%;padding:16px}
+.panel p{color:#c3d0ee;font-size:14px;margin:16px 0 0}
+/* hero */
+.hero{position:relative;color:#fff;padding-top:26px;padding-bottom:26px}
+.hbg{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(14,26,48,.35),rgba(14,26,48,.88)),url(img/hero.jpg) 45% 45%/cover;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.stat{display:flex;align-items:center;gap:8px;font:500 13px "Roboto";color:#dbe4f3;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ccf86;animation:pulse 2.2s infinite;flex:none}
+.dot.off{background:var(--yel);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(60,207,134,.55)}50%{box-shadow:0 0 0 6px rgba(60,207,134,0)}}
+h1{font-size:clamp(36px,10vw,64px);margin:0 0 8px}
+h1 em{font-style:normal;color:var(--yel)}
+.hl{margin:0 0 20px;color:#dbe4f3;font-size:16px;max-width:42ch}
+.hmeta{display:none}
+/* calc */
+.calc{background:var(--card);color:var(--ink);box-shadow:0 22px 44px -22px rgba(8,16,32,.6);border-top:5px solid var(--yel)}
+.calc .hdr{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.calc .hdr h2{font-size:23px}
+.calc .hdr span{font-size:13px;color:var(--mut)}
+.blk{padding:12px 16px}
+.cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opt{border:2px solid var(--line);background:#fff;padding:9px 4px;text-align:center;cursor:pointer;line-height:1.1;border-radius:2px;font:700 13px "Roboto Condensed";letter-spacing:.06em;text-transform:uppercase;transition:border-color .15s,background .15s,color .15s}
+.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt:hover:not([aria-pressed=true]){border-color:var(--blue)}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 2px 0;min-height:1.2em}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 12px 8px;font:700 14px "Roboto Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--mut);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--yel)}
+.tab i{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--blue);color:#fff;font:700 11px Roboto;margin-left:5px;padding:0 5px;vertical-align:1px}
+.tab i:empty{display:none}
+.rows{min-height:196px}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row input{appearance:none;width:22px;height:22px;border:2px solid #8e99a6;border-radius:2px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff;transition:background .15s,border-color .15s}
+.row input:checked{background:var(--yel);border-color:var(--ink)}
+.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .n{font-weight:500;line-height:1.2}
+.row .n small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:1px}
+.row .p{font:700 17px "Roboto Condensed";white-space:nowrap}
+.mat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#f6f7f9;border-top:1px solid var(--line)}
+.mat span{font-size:14px;font-weight:500}
+.sw{display:flex}
+.sw button{border:2px solid var(--line);background:#fff;padding:7px 14px;font:700 13px "Roboto Condensed";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.sw button:first-child{border-radius:2px 0 0 2px}.sw button:last-child{border-radius:0 2px 2px 0;margin-left:-2px}
+.sw button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;position:relative;z-index:1}
+.res{background:var(--navy);color:#fff;padding:14px 16px 16px}
+.res .ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#b9c6dc;line-height:1.7}
+.res .ln b{font-weight:500;color:#fff}
+.res .disc b{color:#7fe0ac}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:8px 0 12px;padding-top:8px;border-top:1px solid #2b3e61}
+.tot small{font:700 12px "Roboto Condensed";letter-spacing:.14em;text-transform:uppercase;color:#b9c6dc;padding-bottom:6px}
+.tot b{font:800 clamp(34px,9vw,44px)/1 "Roboto Condensed";white-space:nowrap}
+.res .btn{width:100%;padding:15px}
+.res .note{font-size:12px;color:#8fa1bf;margin:10px 0 0;line-height:1.35}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,.burger:focus-visible,.sw button:focus-visible,.row:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+/* facts strip */
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:26px 0 8px;border-left:4px solid var(--yel)}
+.strip div{padding:6px 12px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+.strip b{display:block;font:800 17px/1.15 "Roboto Condensed";text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+/* sections */
+section{padding:44px 0}
+h2{font-size:clamp(28px,6vw,46px)}
+.sh{margin-bottom:22px}
+.sh p{margin:10px 0 0;color:var(--mut);max-width:60ch}
+.floor{height:10px;background:linear-gradient(var(--yel),var(--yel)) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,var(--yel) 0 22px,transparent 22px 36px) 0 7px/100% 3px no-repeat;opacity:.95}
+.proc{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.proc>img{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps .no{width:36px;height:36px;background:var(--yel);display:grid;place-items:center;font:800 20px "Roboto Condensed"}
+.steps b{display:block;font:800 18px/1.2 "Roboto Condensed";text-transform:uppercase}
+.steps span{color:var(--mut);font-size:14.5px;line-height:1.35;display:block;margin-top:2px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 78%;height:220px;position:relative;scroll-snap-align:start;overflow:hidden;background:#cfd5db}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--yel);color:var(--ink);padding:5px 10px;font:700 12px "Roboto Condensed";letter-spacing:.1em;text-transform:uppercase}
+.rev{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.rev::-webkit-scrollbar{display:none}
+.rv{flex:0 0 86%;scroll-snap-align:start;border-left:4px solid var(--yel);background:var(--card);padding:18px 18px 16px}
+.rv p{margin:0 0 12px;font-size:15.5px}
+.rv b{font:800 15px "Roboto Condensed";letter-spacing:.06em;text-transform:uppercase}
+.rv span{color:var(--mut);font-size:13px;margin-left:6px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{margin:0;padding:0 0 16px;color:var(--mut)}
+.book{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.form{background:var(--card);padding:18px;border-top:5px solid var(--blue)}
+.fld{display:grid;gap:5px;margin-bottom:12px}
+.fld label{font:700 12.5px "Roboto Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld select{background:#f6f7f9;border:2px solid var(--line);border-radius:2px;padding:12px;width:100%;min-height:48px}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--blue);background:#fff}
+.fld input.bad{border-color:#c0392b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err{color:#b3261e;font-size:13px;min-height:1em}
+.mysum{background:#fff8d9;border-left:4px solid var(--yel);padding:10px 12px;margin-bottom:14px;font-size:14px;line-height:1.4}
+.ok{display:none;background:var(--card);border-top:5px solid var(--ok);padding:26px 20px}
+.ok.on{display:block;animation:pin .4s}
+.ok h3{font-size:30px;color:var(--ok)}
+.ok .box{background:#f1f3f5;padding:12px 14px;margin:14px 0;font-size:15px}
+.cont dl{margin:0}
+.cont dl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cont dt{font:700 12.5px/1.6 "Roboto Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cont dd{margin:0}
+.cont img{width:100%;height:220px;object-fit:cover;object-position:50% 52%;margin-top:16px}
+footer{background:var(--navy);color:#9fb0cc;padding-top:20px;padding-bottom:24px;font-size:13px}
+footer b{color:#fff;font:800 20px "Roboto Condensed";letter-spacing:.1em}
+/* price bar: sticks to bottom of screen, but ends at the very end of the page */
+.bar{position:sticky;bottom:0;z-index:40;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--yel)}
+.bar b{display:block;font:800 24px/1 "Roboto Condensed"}
+.bar small{color:#b9c6dc;font-size:12px}
+@media (min-width:900px){
+ body{font-size:17px}
+ .hd .wrap{height:68px}.nav{display:flex}.tel{display:block}.burger{display:none}.bar{display:none!important}
+ footer{padding-bottom:28px}
+ .hero{padding-top:56px;padding-bottom:64px}
+ .hbg{height:100%;background:linear-gradient(90deg,rgba(14,26,48,.94) 0,rgba(14,26,48,.7) 45%,rgba(14,26,48,.25) 100%),url(img/hero.jpg) 40% 50%/cover}
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:56px;align-items:start}
+ .hl{font-size:19px}
+ .hmeta{display:block;margin-top:34px;max-width:440px;border-top:2px solid var(--yel);padding-top:14px;color:#cfd9ea;font-size:15px}
+ .hmeta b{color:#fff}
+ .calc{position:sticky;top:84px}
+ .strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
+ .strip div{padding:6px 18px}
+ section{padding:72px 0}
+ .proc{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+ .proc>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 40%}
+ .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-auto-flow:dense;overflow:visible;margin:0;padding:0;gap:10px}
+ .gal figure{flex:none;height:auto}
+ .gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+ .gal img{transition:transform .7s}.gal figure:hover img{transform:scale(1.04)}
+ .rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+ .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+ .form{padding:28px}
+ .cont img{height:300px}
+}
+@media (max-width:520px){.opt{font-size:12.5px;letter-spacing:.02em;padding:9px 1px}}
+@media (max-width:380px){.opt{font-size:12px}.tab{padding:10px 9px 8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head><body>
+
+<header class="hd full"><div class="wrap">
+ <a class="logo" href="#top"><b>Торк</b><small>Автосервис</small></a>
+ <nav class="nav"><a href="#raschet">Расчёт</a><a href="#process">Как работаем</a><a href="#ceh">Цех</a><a href="#otzyvy">Отзывы</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></nav>
+ <div class="hr"><a class="tel" href="tel:+78610000322">+7 (861) 000-03-22</a><a class="btn sm" href="#zapis">Записаться</a><button class="burger" id="bo" aria-label="Открыть меню"><span></span></button></div>
+</div></header>
+<div class="panel" id="panel" role="dialog" aria-label="Меню">
+ <div class="top"><span class="logo"><b>Торк</b><small>Автосервис</small></span><button class="x" id="bc">Закрыть ✕</button></div>
+ <nav><a href="#raschet">Расчёт стоимости</a><a href="#process">Как работаем</a><a href="#ceh">Наш цех</a><a href="#otzyvy">Отзывы</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></nav>
+ <a class="btn" href="#zapis">Записаться на ремонт</a>
+ <p>Пн–Сб 9:00–20:00, Вс 10:00–18:00<br>+7 (861) 000-03-22<br>Краснодар, ул. Володи Головатого, 322</p>
+</div>
+
+<main id="top">
+<section class="hero full" style="padding-bottom:20px"><div class="hbg"></div><div class="wrap">
+ <div class="htext">
+  <div class="stat"><i class="dot" id="dot"></i><span id="stat">Приём заявок</span></div>
+  <h1>Узнайте цену <em>до визита</em></h1>
+  <p class="hl">Отметьте нужные работы — калькулятор покажет сумму и время.</p>
+  <div class="hmeta">Краснодар, ул. Володи Головатого, 322.<br><b>Пн–Сб 9:00–20:00, Вс 10:00–18:00.</b><br>Шесть постов, подъёмники, диагностика и шиномонтаж на одной площадке.</div>
+ </div>
+
+ <div class="calc" id="raschet">
+  <div class="hdr"><h2>Калькулятор</h2><span>примерная цена</span></div>
+  <div class="blk" style="padding-bottom:4px"><div class="cl" id="cls"></div><div class="hint" id="clh"></div></div>
+  <div class="blk" style="padding-top:2px;padding-bottom:6px"><div class="tabs" id="tabs" role="tablist"></div><div class="rows" id="svc"></div></div>
+  <div class="mat"><span>Запчасти и материалы</span><div class="sw" id="mat"><button type="button" data-v="our" aria-pressed="true">Наши</button><button type="button" data-v="own" aria-pressed="false">Свои</button></div></div>
+  <div class="res">
+   <div class="ln"><span>Работы</span><b id="rW">0 ₽</b></div>
+   <div class="ln"><span>Материалы</span><b id="rM">0 ₽</b></div>
+   <div class="ln disc" id="dL" hidden><span>Скидка 5% на работы</span><b id="rD">0 ₽</b></div>
+   <div class="ln"><span>Время работ</span><b id="rH">—</b></div>
+   <div class="tot"><small>Итого</small><b id="rT">0 ₽</b></div>
+   <a class="btn" href="#zapis">Записаться с этим расчётом</a>
+   <p class="note">Цена примерная: точную мастер назовёт после осмотра и согласует до начала работ. От трёх услуг — скидка 5% на работы.</p>
+  </div>
+ </div>
+</div></section>
+
+<div class="wrap">
+ <div class="strip">
+  <div><b>Цена до работ</b>письменный заказ-наряд</div>
+  <div><b>Фото и видео</b>замены присылаем вам</div>
+  <div><b>Гарантия 12 мес.</b>на все работы</div>
+  <div><b>Свои запчасти</b>берём только за работу</div>
+ </div>
+</div>
+
+<section id="process"><div class="wrap proc">
+ <div><div class="sh"><div class="lbl">Как проходит ремонт</div><h2 style="margin-top:8px">Пять шагов</h2></div>
+  <ol class="steps">
+   <li><div class="no">1</div><div><b>Запись и приём</b><span>Записываетесь и приезжаете. Мастер осматривает машину при вас.</span></div></li>
+   <li><div class="no">2</div><div><b>Диагностика</b><span>Проверяем двигатель, электронику и ходовую, показываем найденное.</span></div></li>
+   <li><div class="no">3</div><div><b>Заказ-наряд</b><span>Называем цену и срок письменно, работаем только после вашего «да».</span></div></li>
+   <li><div class="no">4</div><div><b>Ремонт</b><span>Присылаем фото и видео, старые детали возвращаем.</span></div></li>
+   <li><div class="no">5</div><div><b>Выдача</b><span>Проверяем вместе, отдаём документы и гарантийный талон.</span></div></li>
+  </ol></div>
+ <img src="img/engine.jpg" alt="Мастер осматривает снятый двигатель на стенде" loading="lazy">
+</div></section>
+
+<div class="floor"></div>
+
+<section id="ceh"><div class="wrap"><div class="sh"><div class="lbl">Наш цех</div><h2 style="margin-top:8px">Как у нас работают</h2></div>
+ <div class="gal">
+  <figure class="w"><img src="img/shop.jpg" alt="Зона ремонта с двумя автомобилями" loading="lazy"><figcaption>Ремонтная зона</figcaption></figure>
+  <figure class="t"><img src="img/wheel.jpg" alt="Мастер снимает колесо" loading="lazy"><figcaption>Колёса</figcaption></figure>
+  <figure><img src="img/oil.jpg" alt="Замена моторного масла" loading="lazy"><figcaption>Замена масла</figcaption></figure>
+  <figure><img src="img/tires.jpg" alt="Стеллаж с шинами" loading="lazy"><figcaption>Хранение шин</figcaption></figure>
+  <figure><img src="img/hood.jpg" alt="Мастер работает под капотом" loading="lazy"><figcaption>Двигатель</figcaption></figure>
+  <figure class="t"><img src="img/wash.jpg" alt="Мойка автомобиля" loading="lazy"><figcaption>Мойка</figcaption></figure>
+  <figure class="w"><img src="img/tools.jpg" alt="Набор рожковых ключей" loading="lazy" style="object-position:50% 35%"><figcaption>Инструмент</figcaption></figure>
+ </div></div></section>
+
+<section id="otzyvy" style="padding-top:8px"><div class="wrap"><div class="sh"><div class="lbl">Отзывы</div><h2 style="margin-top:8px">Что говорят клиенты</h2></div>
+ <div class="rev">
+  <div class="rv"><p>Приехал с гулом в подвеске. Показали изношенную стойку, назвали цену и срок. Сделали за вечер, вышло ровно столько, сколько говорили.</p><b>Андрей К.</b><span>Kia Sportage</span></div>
+  <div class="rv"><p>Записался онлайн, приехал к 10:00, к обеду забрал машину. Прислали видео замены масла и фильтра. Для меня это важно.</p><b>Дмитрий Л.</b><span>Skoda Octavia</span></div>
+  <div class="rv"><p>Меняли колодки и диски. Старые детали отдали, чек и заказ-наряд на руках. Давно искал сервис, где не накручивают.</p><b>Сергей М.</b><span>Toyota Camry</span></div>
+ </div></div></section>
+
+<section id="faq" style="padding-top:8px"><div class="wrap" style="max-width:820px"><div class="sh"><h2>Частые вопросы</h2></div>
+ <details><summary>Можно ли приехать без записи?</summary><p>Можно, если есть свободный пост. По записи мы гарантируем время приёма.</p></details>
+ <details><summary>Сколько точно будет стоить ремонт?</summary><p>Калькулятор показывает примерную цену. Точную называет мастер после осмотра. Без вашего согласия мы ничего не делаем и не добавляем.</p></details>
+ <details><summary>Что с гарантией?</summary><p>На работы 12 месяцев. На запчасти действуют условия производителя. Гарантийный талон выдаём с заказ-нарядом.</p></details>
+ <details><summary>Можно привезти свои запчасти?</summary><p>Да, мы возьмём только за работу. Гарантия в этом случае действует на работу, а не на деталь.</p></details>
+</div></section>
+
+<section class="full" id="zapis" style="background:#e4e7eb"><div class="wrap book">
+ <div>
+  <div class="sh"><div class="lbl">Запись</div><h2 style="margin-top:8px">Записаться на ремонт</h2><p>Оставьте телефон и выберите время. Мы перезвоним и подтвердим.</p></div>
+  <form class="form" id="form" novalidate>
+   <div class="mysum" id="mysum"></div>
+   <div class="fld"><label for="nm">Имя</label><input id="nm" autocomplete="given-name" placeholder="Как к вам обращаться"><div class="err" id="enm"></div></div>
+   <div class="fld"><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"><div class="err" id="eph"></div></div>
+   <div class="fld"><label for="car">Автомобиль</label><input id="car" placeholder="Марка, модель, год"></div>
+   <div class="two"><div class="fld"><label for="dt">Дата</label><select id="dt"></select></div><div class="fld"><label for="tm">Время</label><select id="tm"></select></div></div>
+   <button class="btn" type="submit" style="width:100%;padding:16px">Записаться</button>
+  </form>
+  <div class="ok" id="ok"><h3>Заявка принята</h3><div class="box" id="okbox"></div><p style="color:var(--mut);margin:0 0 14px;font-size:14px">Это демонстрационный сайт: заявка никуда не отправляется. На настоящем сайте она придёт администратору сервиса.</p><button class="btn line" id="again" type="button">Новая заявка</button></div>
+ </div>
+ <div class="cont" id="kontakty"><div class="sh"><div class="lbl">Контакты</div><h2 style="margin-top:8px">Как нас найти</h2></div>
+  <dl><div><dt>Адрес</dt><dd>ул. Володи Головатого, 322<br>Краснодар, 350015</dd></div><div><dt>Часы</dt><dd>Пн–Сб 9:00–20:00<br>Вс 10:00–18:00</dd></div><div><dt>Телефон</dt><dd><a href="tel:+78610000322">+7 (861) 000-03-22</a></dd></div></dl>
+  <p style="margin:16px 0 0"><a class="btn line" href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%20%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D0%BE%D0%B3%D0%BE%2C%20322" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></p>
+  <img src="img/map.jpg" alt="Карта: ул. Володи Головатого, 322, Краснодар" loading="lazy">
+ </div>
+</div></section>
+</main>
+<footer class="full"><div class="wrap"><b>ТОРК</b><br>Автосервис, Краснодар. Демонстрационный сайт: название, телефон, цены, отзывы и описание вымышлены. Калькулятор считает примерную стоимость.</div></footer>
+
+<div class="bar" id="bar"><div><b id="bT">0 ₽</b><small id="bS">выберите работы</small></div><a class="btn" href="#zapis">Записаться</a></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var CLS=[{n:'Малый',e:'Granta, Solaris, Polo',w:1,p:1},{n:'Средний',e:'Camry, Octavia, Focus',w:1.1,p:1.15},{n:'Кроссовер',e:'RAV4, Tiguan, Duster',w:1.25,p:1.35},{n:'Премиум',e:'BMW, Mercedes, Audi',w:1.5,p:1.8}];
+var TABS=['ТО','Тормоза и ходовая','Колёса','Двигатель'];
+var S=[
+{c:0,n:'Замена масла и фильтра',w:900,m:2600,h:.5},
+{c:0,n:'Компьютерная диагностика',w:1500,m:0,h:1},
+{c:0,n:'Замена свечей зажигания',w:1000,m:1600,h:.7},
+{c:0,n:'Замена аккумулятора',w:500,m:6500,h:.3},
+{c:1,n:'Замена тормозных колодок',s:'одна ось',w:1400,m:2200,h:1},
+{c:1,n:'Замена тормозных дисков',s:'одна ось',w:2200,m:5200,h:1.5},
+{c:1,n:'Замена амортизаторов',s:'передняя ось',w:3500,m:8000,h:2},
+{c:1,n:'Развал-схождение',w:2500,m:0,h:1},
+{c:2,n:'Шиномонтаж',s:'4 колеса, R15–R17',w:2000,m:0,h:1},
+{c:2,n:'Балансировка колёс',s:'4 колеса',w:1200,m:0,h:.7},
+{c:2,n:'Сезонная замена колёс',s:'на авто, без шиномонтажа',w:1200,m:0,h:.5},
+{c:3,n:'Замена ремня ГРМ',s:'комплект',w:5500,m:9500,h:3.5},
+{c:3,n:'Замена охлаждающей жидкости',w:1200,m:1800,h:1},
+{c:3,n:'Мойка кузова',s:'двухфазная',w:900,m:0,h:.5}];
+var st={c:1,our:true,tab:0,sel:{0:1,1:1}};
+function rub(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+function r50(n){return Math.round(n/50)*50}
+function hh(h){return h<1?Math.round(h*60)+' мин':String(Math.round(h*10)/10).replace('.',',')+' ч'}
+var cl=$('#cls');
+CLS.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='opt';b.dataset.i=i;b.setAttribute('aria-pressed',i===st.c);b.textContent=x.n;cl.appendChild(b)});
+cl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.c=+b.dataset.i;[].forEach.call(cl.children,function(c){c.setAttribute('aria-pressed',+c.dataset.i===st.c)});draw()});
+var tb=$('#tabs');
+TABS.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='tab';b.dataset.i=i;b.setAttribute('role','tab');b.innerHTML=x+'<i></i>';tb.appendChild(b)});
+tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.tab=+b.dataset.i;draw()});
+var sv=$('#svc');
+sv.addEventListener('change',function(e){var i=e.target.dataset.i;if(i==null)return;if(e.target.checked)st.sel[i]=1;else delete st.sel[i];draw()});
+$('#mat').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.our=b.dataset.v==='our';[].forEach.call($('#mat').children,function(c){c.setAttribute('aria-pressed',(c.dataset.v==='our')===st.our)});draw()});
+var cur=0,tw=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(to){if(tw)cancelAnimationFrame(tw);var out=[$('#rT'),$('#bT')];if(reduce){cur=to;out.forEach(function(o){o.textContent=rub(to)});return}var from=cur,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/380);k=1-Math.pow(1-k,3);cur=from+(to-from)*k;out.forEach(function(o){o.textContent=rub(cur)});if(k<1)tw=requestAnimationFrame(f);else cur=to})(t0)}
+var last={n:0,list:[],t:0};
+function draw(){
+ var c=CLS[st.c],W=0,M=0,H=0,n=0,list=[],cnt=[0,0,0,0],h='';
+ $('#clh').textContent=c.e;
+ S.forEach(function(x,i){var w=r50(x.w*c.w),m=st.our?r50(x.m*c.p):0;
+  if(st.sel[i]){W+=w;M+=m;H+=x.h;n++;list.push(x.n);cnt[x.c]++}
+  if(x.c===st.tab)h+='<label class="row"><input type="checkbox" data-i="'+i+'"'+(st.sel[i]?' checked':'')+'><span class="n">'+x.n+'<small>'+(x.s?x.s+' · ':'')+'≈ '+hh(x.h)+'</small></span><span class="p">'+rub(w+m)+'</span></label>'});
+ sv.innerHTML=h;
+ [].forEach.call(tb.children,function(b,i){b.setAttribute('aria-selected',i===st.tab);b.querySelector('i').textContent=cnt[i]||''});
+ var D=n>=3?r50(W*.05):0,T=W+M-D;
+ $('#rW').textContent=rub(W);$('#rM').textContent=st.our?rub(M):'свои';
+ $('#dL').hidden=!D;$('#rD').textContent='−'+rub(D);
+ $('#rH').textContent=n?'≈ '+hh(H):'—';
+ $('#bS').textContent=n?n+' '+(n===1?'работа':n<5?'работы':'работ')+' · ≈ '+hh(H):'выберите работы';
+ tween(T);last={n:n,list:list,t:T,cls:c.n,h:H};
+ $('#mysum').innerHTML=n?'<b>'+list.join(', ')+'</b><br>Класс: '+c.n+' · примерно '+rub(T):'Работы не выбраны. Их можно отметить в калькуляторе выше.';
+}
+draw();
+function status(){
+ var d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,o=day===0?10:9,cl2=day===0?18:20,el=$('#stat'),dot=$('#dot');
+ if(h>=o&&h<cl2){dot.className='dot';el.textContent='Открыто до '+cl2+':00 · свободно '+(2+((d.getHours()*3+day)%4))+' поста'}
+ else{dot.className='dot off';el.textContent='Сейчас закрыто · откроемся '+(h<o?'сегодня':'завтра')+' в '+(h<o?o:(day===6?10:9))+':00'}
+}
+status();
+var dt=$('#dt'),tm=$('#tm'),DOWS=['вс','пн','вт','ср','чт','пт','сб'],MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+var days=[],t0=new Date(),lim=t0.getDay()===0?18:20,skip0=t0.getHours()>=lim-1?1:0;
+for(var i=skip0;days.length<10&&i<20;i++)days.push(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i));
+days.forEach(function(x,i){var o=document.createElement('option');o.value=i;var dd=Math.round((x-new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()))/864e5);o.textContent=(dd===0?'Сегодня':dd===1?'Завтра':DOWS[x.getDay()]+', '+x.getDate()+' '+MONS[x.getMonth()]);dt.appendChild(o)});
+function times(){
+ tm.innerHTML='';var x=days[+dt.value],o=x.getDay()===0?10:9,c=x.getDay()===0?18:20,now=new Date(),cnt=0;
+ for(var h=o;h<c;h++){if(x.toDateString()===now.toDateString()&&h<=now.getHours())continue;var op=document.createElement('option');op.value=h+':00';op.textContent=h+':00';tm.appendChild(op);cnt++}
+ if(!cnt){var op2=document.createElement('option');op2.textContent='Мест нет';op2.value='';tm.appendChild(op2)}
+}
+dt.addEventListener('change',times);times();
+$('#form').addEventListener('submit',function(e){
+ e.preventDefault();var nm=$('#nm'),ph=$('#ph'),bad=false;
+ ['nm','ph'].forEach(function(k){$('#e'+k).textContent='';$('#'+k).classList.remove('bad')});
+ if(nm.value.trim().length<2){$('#enm').textContent='Введите имя';nm.classList.add('bad');bad=true}
+ if(ph.value.replace(/\D/g,'').length<10){$('#eph').textContent='Введите номер телефона полностью';ph.classList.add('bad');bad=true}
+ if(bad||!tm.value)return;
+ var x=days[+dt.value],car=$('#car').value.trim().replace(/[<>&]/g,'');
+ $('#okbox').innerHTML='<b>'+nm.value.trim().replace(/[<>&]/g,'')+'</b>, ждём вас '+x.getDate()+' '+MONS[x.getMonth()]+' в '+tm.value+(car?' ('+car+')':'')+'.'+(last.n?'<br>Работы: '+last.list.join(', ')+'.<br>Примерно '+rub(last.t)+', время ≈ '+hh(last.h)+'.':'');
+ $('#form').style.display='none';$('#ok').classList.add('on');$('#ok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#again').onclick=function(){$('#ok').classList.remove('on');$('#form').style.display=''};
+var p=$('#panel');
+function mo(v){p.classList.toggle('on',v);document.documentElement.style.overflow=v?'hidden':''}
+$('#bo').onclick=function(){mo(true)};$('#bc').onclick=function(){mo(false)};
+p.addEventListener('click',function(e){if(e.target.closest('a'))mo(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')mo(false)});
+})();
+</script>
+
+</body></html>
