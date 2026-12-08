@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Демо-сайт детской студии развития «Ладошка»: группы по возрасту, расписание, запись на пробное занятие.">
+<title>Ладошка — студия развития</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f0;--card:#fff;--ink:#2d2a26;--mut:#6f675d;--line:#e8dfd1;
+  --pine:#35503f;--pine2:#2a4133;--sage:#6f8f7a;--sagesoft:#e4ece3;
+  --mus:#eab63f;--mussoft:#fbefcc;--terra:#d4694a;--sky:#dbe9ef;--wood:#efe3cf;
+  --r:20px;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.lead{color:var(--mut);max-width:560px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;background:var(--pine);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s;min-height:48px}
+.btn:hover{background:var(--pine2);box-shadow:0 8px 20px -8px rgba(53,80,63,.6);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}
+.btn.alt:hover{background:var(--pine);color:#fff}
+.btn.mus{background:var(--mus);color:#2d2a26}
+.btn.mus:hover{background:#f0c25a}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hd{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:26px;font-weight:600;color:var(--pine)}
+.logo{gap:8px;font-size:30px}.logo .mark{width:48px;height:48px;margin:-2px 0 -4px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.logo:hover .mark{transform:rotate(-10deg) scale(1.06)}
+nav{margin-left:auto;display:flex;gap:6px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--mut);transition:background .2s,color .2s}
+nav a:hover{background:var(--sagesoft);color:var(--pine)}
+.hd .btn{padding:10px 20px;min-height:42px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sagesoft);cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:2px;background:var(--pine);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* hero */
+.hero{padding-block:40px 64px;background:linear-gradient(180deg,var(--wood) 0,var(--bg) 100%)}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--pine)}
+.hero .lead{font-size:18px}
+.ask{margin-top:28px}
+.ask b{display:block;font-size:14px;margin-bottom:10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;cursor:pointer;font-weight:700;transition:border-color .2s,background .2s,transform .15s;text-align:left}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.chip:hover{border-color:var(--sage);transform:translateY(-2px)}
+.hero .btn.alt{margin-top:22px}
+.facts{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.facts div{font-size:13px;color:var(--mut)}
+.facts b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--pine);font-weight:600;line-height:1}
+.ph{position:relative}
+.ph .main{border-radius:200px 200px 24px 24px;overflow:hidden;aspect-ratio:4/4.6;background:var(--wood)}
+.ph .main img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.06)}}
+.next{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -12px rgba(45,42,38,.3);max-width:230px}
+.next small{color:var(--mut);font-size:12px;display:block}
+.next b{display:block;font-size:15px;margin:2px 0 8px}
+.next a{font-size:13px;font-weight:800;color:var(--pine);text-decoration:none;border-bottom:2px solid var(--mus)}
+.balloon{position:absolute;right:-6px;top:-18px;width:74px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(3deg)}}
+
+/* groups */
+.tabs{display:flex;gap:8px;margin-top:28px;background:var(--wood);padding:6px;border-radius:999px;width:max-content;max-width:100%}
+.tab{border:0;background:transparent;padding:11px 22px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--mut);transition:background .25s,color .25s;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--pine);color:#fff}
+.gp{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:28px;background:#fff;border-radius:28px;padding:20px;border:1px solid var(--line);animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.gp .im{border-radius:20px;overflow:hidden;min-height:340px;position:relative}
+.gp .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gp .tx{padding:14px 14px 14px 0;display:flex;flex-direction:column}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tag{background:var(--sagesoft);color:var(--pine);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.tag.m{background:var(--mussoft);color:#7a5a08}
+.gp ul{padding:0;margin:0 0 20px;list-style:none;display:grid;gap:10px}
+.gp li{padding-left:28px;position:relative}
+.gp li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50% 50% 50% 4px;background:var(--mus);transform:rotate(-45deg)}
+.gp .go{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gp .pr{font-size:14px;color:var(--mut)}
+.gp .pr b{color:var(--ink);font-size:18px}
+
+/* schedule */
+.sch{background:var(--sagesoft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.flt{display:flex;gap:8px;flex-wrap:wrap}
+.flt .chip{padding:8px 16px;border-radius:999px;font-size:14px;border-width:1.5px}
+.flt .chip[aria-pressed=true],.chips .chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.flt .chip[aria-pressed=true] small{color:#d7e3da}
+.days{display:none;gap:8px;margin-top:24px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;cursor:pointer;font-weight:700;text-align:center;min-width:58px}
+.day small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.day[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.day[aria-pressed=true] small{color:#d7e3da}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:26px;align-items:start}
+.col h4{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);display:flex;justify-content:space-between}
+.col h4 span{color:var(--mut);font-weight:600;letter-spacing:0;text-transform:none}
+.col.today h4:after{content:"сегодня";background:var(--mus);color:#2d2a26;border-radius:999px;font-size:10px;padding:1px 8px;letter-spacing:0;text-transform:none}
+.slot{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;border-left:5px solid var(--sage);transition:transform .15s,box-shadow .2s}
+.slot:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(45,42,38,.35)}
+.slot[data-a="4"]{border-left-color:var(--mus)}
+.slot[data-a="7"]{border-left-color:var(--terra)}
+.slot b{display:block;font-size:16px}
+.slot span{display:block;font-size:13px;line-height:1.3;margin:2px 0 6px}
+.slot em{font-style:normal;font-size:12px;font-weight:700;color:var(--pine)}
+.slot.full em{color:var(--terra)}
+.slot.sel{outline:3px solid var(--pine)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.empty{font-size:13px;color:var(--mut);padding:10px 0}
+
+/* lesson */
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.bar{display:flex;height:64px;border-radius:18px;overflow:hidden;margin-top:30px;gap:3px}
+.seg{border:0;cursor:pointer;color:#2d2a26;font-weight:800;font-size:13px;display:flex;align-items:flex-end;padding:10px;transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .2s}
+.in .seg{transform:scaleX(1)}
+.seg:nth-child(2){transition-delay:.12s}.seg:nth-child(3){transition-delay:.24s}.seg:nth-child(4){transition-delay:.36s}
+.seg:hover{filter:brightness(.96)}
+.seg[aria-selected=true]{box-shadow:inset 0 -5px 0 var(--pine)}
+.seg:nth-child(1){background:var(--sky);flex:5}.seg:nth-child(2){background:var(--mussoft);flex:10}.seg:nth-child(3){background:var(--sagesoft);flex:35}.seg:nth-child(4){background:var(--wood);flex:10}
+.sd{background:#fff;border-radius:18px;padding:20px 22px;margin-top:14px;min-height:110px;border:1px solid var(--line)}
+.sd b{font-family:Fraunces,serif;font-size:20px;font-weight:500}
+.sd p{color:var(--mut);margin-top:6px}
+.lesson .pic{border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.lesson .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* teachers */
+.tc{background:var(--wood)}
+.tg{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.tg .pic{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:560px}
+.tg .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ts{display:grid;gap:12px;margin-top:26px}
+.t{display:flex;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:16px 18px}
+.av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--pine);color:#fff;font-family:Fraunces,serif;font-size:20px;display:grid;place-items:center}
+.t:nth-child(2) .av{background:var(--terra)}.t:nth-child(3) .av{background:var(--mus);color:#2d2a26}
+.t b{display:block}
+.t small{color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin-top:14px}
+
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.gal figure{margin:0;flex:0 0 min(300px,72vw);scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--wood)}
+.gal figure.wd{flex-basis:min(480px,86vw);aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rev.in{opacity:1;transform:none}
+
+/* prices */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 26px;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(45,42,38,.35)}
+.pc.pop{background:var(--pine);color:#fff;border-color:var(--pine)}
+.pc.pop .mut{color:#cfdcd3}
+.pc .badge{position:absolute;top:-12px;right:20px;background:var(--mus);color:#2d2a26;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px}
+.pc .n{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.pc.pop .n{color:var(--mus)}
+.pc .sum{font-family:Fraunces,serif;font-size:44px;font-weight:500;margin:10px 0 2px;line-height:1}
+.pc .mut{color:var(--mut);font-size:14px}
+.pc ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.pc li:before{content:"✓";font-weight:800;margin-right:10px;color:var(--sage)}
+.pc.pop li:before{color:var(--mus)}
+.pc .btn{margin-top:auto}
+.pc.pop .btn{background:var(--mus);color:#2d2a26}
+.trial{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;background:var(--mussoft);border-radius:26px;overflow:hidden;align-items:stretch}
+.trial .im{min-height:240px;position:relative}
+.trial .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trial .tx{padding:34px}
+.trial .tx p{color:#6b5a2a;margin:10px 0 18px}
+
+/* faq */
+.fq{max-width:760px;margin-top:28px}
+.fq details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.fq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 22px;font-weight:700;position:relative}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--sagesoft);display:grid;place-items:center;font-size:18px;color:var(--pine);transition:transform .25s}
+.fq details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.fq details p{padding:0 22px 20px;color:var(--mut)}
+
+/* booking */
+.bk{background:var(--pine);color:#fff}
+.bk .eyebrow{color:var(--mus)}
+.bg{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:start}
+.bk .lead{color:#cfdcd3}
+.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:flex-start}
+.perks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--mus) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d2a26' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.form{background:#fff;color:var(--ink);border-radius:26px;padding:28px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px;min-width:0}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:48px;transition:border-color .2s,background .2s}
+.f textarea{resize:vertical;min-height:70px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pine);background:#fff;outline:none}
+.f.err input,.f.err select{border-color:var(--terra)}
+.f .e{display:none;color:var(--terra);font-size:12px;margin-top:4px}
+.f.err .e{display:block}
+.form .btn{width:100%}
+.fine{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+.ok{text-align:center;padding:16px 4px;animation:pop .5s}
+.ok .ck{width:68px;height:68px;border-radius:50%;background:var(--sagesoft);margin:0 auto 14px;display:grid;place-items:center}
+.ok .ck svg{width:34px;stroke:var(--pine);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .6s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok p{color:var(--mut);margin:8px 0}
+.ok .sm{background:var(--bg);border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:700;color:var(--ink)}
+
+/* contacts */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.cl{display:grid;gap:18px;margin-top:26px}
+.cl div small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.cl div b{font-size:18px;font-weight:600}
+.mp{border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.mp img{width:100%;height:auto}
+.mp a{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  section{padding-block:52px}
+  nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px)) 18px;border-bottom:1px solid var(--line);gap:2px;transform-origin:top;transform:scaleY(0);opacity:0;pointer-events:none;transition:transform .25s,opacity .2s}
+  nav.open{transform:none;opacity:1;pointer-events:auto}
+  nav a{font-size:17px;padding:12px 14px}
+  .burger{display:block;margin-left:auto}
+  .hd .btn{display:none}
+  .hg,.gp,.lesson,.tg,.bg,.cg,.trial{grid-template-columns:1fr}
+  .hg{gap:30px}
+  #heroAge{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #heroAge .chip{padding:10px 8px;font-size:14px;border-radius:14px}
+  #heroAge .chip small{font-size:11px}
+  .ph{order:-1;max-width:420px;margin:0 auto;width:100%}
+  .ph .main{aspect-ratio:4/3.4;border-radius:120px 120px 20px 20px}
+  .next{left:8px;bottom:-16px}
+  .balloon{right:8px;width:56px}
+  .hero{padding-top:20px}
+  .gp{gap:18px;padding:14px}
+  .gp .im{min-height:220px}
+  .gp .tx{padding:6px 8px 10px}
+  .grid{display:block}
+  .col{display:none}
+  .col.show{display:block}
+  .col h4{display:none}
+  .days{display:flex}
+  .slot{display:flex;gap:14px;align-items:center}
+  .slot b{flex:0 0 52px}
+  .slot div{flex:1}
+  .pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:14px 2px 8px;margin-inline:-2px}
+  .pc{flex:0 0 78vw;max-width:320px;scroll-snap-align:start}
+  .lesson .pic,.tg .pic{aspect-ratio:4/3;max-height:none}
+  .lesson .pic{order:-1}
+  .trial .im{min-height:200px}
+  .trial .tx{padding:24px}
+  .fr{grid-template-columns:1fr}
+  .form{padding:22px 18px}
+}
+@media (min-width:901px){.slot div{display:block}.slot b{margin-bottom:2px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.seg{transform:none}html{scroll-behavior:auto}}
+</style>
+</head><body>
+
+<header>
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="Ладошка">
+      <img class="mark" src="img/logo.png" alt="" width="48" height="48">
+      Ладошка
+    </a>
+    <nav id="nav">
+      <a href="#groups">Группы</a><a href="#schedule">Расписание</a><a href="#prices">Цены</a><a href="#teachers">Педагоги</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="#book">Записаться на пробное</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hg">
+    <div>
+      <div class="eyebrow">Студия развития · Москва · 2–10 лет</div>
+      <h1>Занятия, после которых ребёнок <em>просит ещё</em></h1>
+      <p class="lead">Маленькие группы до 8 детей, спокойная обстановка и педагоги, которые не торопят. Лепим, рисуем, учим буквы и учимся думать — через игру.</p>
+      <div class="ask">
+        <b>Сколько лет вашему ребёнку?</b>
+        <div class="chips" id="heroAge">
+          <button class="chip" data-age="2"><span>2–3 года</span><small>с мамой или папой</small></button>
+          <button class="chip" data-age="4"><span>4–6 лет</span><small>дошколята</small></button>
+          <button class="chip" data-age="7"><span>7–10 лет</span><small>школьники</small></button>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>до 8</b>детей в группе</div>
+        <div><b>9 лет</b>работаем</div>
+        <div><b>500 ₽</b>пробное занятие</div>
+      </div>
+    </div>
+    <div class="ph">
+      <svg class="balloon" viewBox="0 0 80 110" fill="none"><path d="M40 4C20 4 8 20 8 38c0 16 12 28 22 36h20c10-8 22-20 22-36C72 20 60 4 40 4Z" fill="#eab63f"/><path d="M40 4c-9 8-12 20-12 34s5 28 8 36M40 4c9 8 12 20 12 34s-5 28-8 36" stroke="#fbf7f0" stroke-width="2.5" opacity=".7"/><path d="M30 74l4 14M50 74l-4 14" stroke="#35503f" stroke-width="2"/><rect x="31" y="88" width="18" height="14" rx="3" fill="#d4694a"/></svg>
+      <div class="main"><img src="img/room.jpg" alt="Светлый класс студии с низкими столами и стеллажами с игрушками"></div>
+      <div class="next"><small>Ближайшее пробное</small><b id="nextTxt">—</b><a href="#schedule">Смотреть расписание →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="groups">
+  <div class="w">
+    <div class="eyebrow">Группы</div>
+    <h2>Подберём занятия по возрасту</h2>
+    <p class="lead">Для каждого возраста своя программа и свой темп. Не уверены, куда идти — приходите на пробное, педагог подскажет.</p>
+    <div class="tabs" role="tablist" id="gtabs">
+      <button class="tab" role="tab" data-age="2">2–3 года</button>
+      <button class="tab" role="tab" data-age="4">4–6 лет</button>
+      <button class="tab" role="tab" data-age="7">7–10 лет</button>
+    </div>
+    <div class="gp" id="gp"></div>
+  </div>
+</section>
+
+<section class="sch" id="schedule">
+  <div class="w">
+    <div class="sh">
+      <div>
+        <div class="eyebrow">Расписание</div>
+        <h2>Выберите удобное время</h2>
+      </div>
+      <div class="flt" id="flt">
+        <button class="chip" data-age="0" aria-pressed="true">Все</button>
+        <button class="chip" data-age="2" aria-pressed="false">2–3 года</button>
+        <button class="chip" data-age="4" aria-pressed="false">4–6 лет</button>
+        <button class="chip" data-age="7" aria-pressed="false">7–10 лет</button>
+      </div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:var(--sage)"></i>2–3 года</span><span><i style="background:var(--mus)"></i>4–6 лет</span><span><i style="background:var(--terra)"></i>7–10 лет</span><span>Нажмите на занятие — оно подставится в заявку</span></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="w lesson">
+    <div id="lessonBox">
+      <div class="eyebrow">Как это устроено</div>
+      <h2>Как проходит занятие</h2>
+      <p class="lead">У каждого занятия понятный ритм. Ребёнок знает, что будет дальше, и не тревожится.</p>
+      <div class="bar" id="bar" role="tablist">
+        <button class="seg" role="tab" data-i="0" aria-selected="true">5′</button>
+        <button class="seg" role="tab" data-i="1" aria-selected="false">10′</button>
+        <button class="seg" role="tab" data-i="2" aria-selected="false">35′</button>
+        <button class="seg" role="tab" data-i="3" aria-selected="false">10′</button>
+      </div>
+      <div class="sd" id="sd"></div>
+    </div>
+    <div class="pic rev"><img src="img/toddlers.jpg" alt="Педагог с малышами играет на ковре с деревянными кубиками"></div>
+  </div>
+</section>
+
+<section class="tc" id="teachers">
+  <div class="w tg">
+    <div class="pic rev"><img src="img/teacher.jpg" alt="Педагог помогает детям рисовать за столом"></div>
+    <div>
+      <div class="eyebrow">Педагоги</div>
+      <h2>Тот, кто занимается с вашим ребёнком</h2>
+      <p class="lead">Педагогическое образование, опыт от пяти лет и главное — умение услышать ребёнка.</p>
+      <div class="ts">
+        <div class="t"><div class="av">А</div><div><b>Анна Соколова</b><small>Руководитель студии, раннее развитие · стаж 9 лет</small></div></div>
+        <div class="t"><div class="av">М</div><div><b>Мария Белова</b><small>Художник-педагог: лепка, акварель · стаж 7 лет</small></div></div>
+        <div class="t"><div class="av">И</div><div><b>Ирина Каменская</b><small>Логика, English через игру · стаж 6 лет</small></div></div>
+      </div>
+      <p class="note">Демо-сайт: имена и фото вымышленные, для примера.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="w">
+    <div class="eyebrow">Внутри студии</div>
+    <h2>Что делают наши дети</h2>
+    <div class="gal rev" id="gal">
+      <figure class="wd"><img src="img/hands.jpg" alt="Дети рисуют акварелью и карандашами" loading="lazy"><figcaption>Рисуем</figcaption></figure>
+      <figure><img src="img/clay.jpg" alt="Цветной пластилин и стеки" loading="lazy"><figcaption>Лепим</figcaption></figure>
+      <figure><img src="img/palm.jpg" alt="Отпечаток ладошки жёлтой краской" loading="lazy"><figcaption>Оставляем ладошки</figcaption></figure>
+      <figure><img src="img/puzzle.jpg" alt="Пазлы с героями" loading="lazy"><figcaption>Собираем пазлы</figcaption></figure>
+      <figure><img src="img/lounge.jpg" alt="Уголок отдыха с жёлтым диваном и воздушными шарами" loading="lazy" style="object-position:50% 60%"><figcaption>Зона для родителей</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prices" style="background:var(--wood)">
+  <div class="w">
+    <div class="eyebrow">Цены</div>
+    <h2>Абонементы без сюрпризов</h2>
+    <p class="lead">Оплата за пакет занятий. Пропущенное занятие можно отработать в другой группе того же возраста.</p>
+    <div class="pg">
+      <div class="pc"><div class="n">Старт</div><div class="sum">3 200 ₽</div><div class="mut">4 занятия · 800 ₽ за занятие</div><ul><li>Действует 5 недель</li><li>Отработка пропусков</li><li>Материалы включены</li></ul><a class="btn alt" href="#book">Выбрать</a></div>
+      <div class="pc pop"><span class="badge">Выбирают чаще всего</span><div class="n">Месяц+</div><div class="sum">5 600 ₽</div><div class="mut">8 занятий · 700 ₽ за занятие</div><ul><li>Действует 10 недель</li><li>Отработка пропусков</li><li>Материалы включены</li><li>Заморозка при болезни</li></ul><a class="btn" href="#book">Выбрать</a></div>
+      <div class="pc"><div class="n">Сезон</div><div class="sum">7 200 ₽</div><div class="mut">12 занятий · 600 ₽ за занятие</div><ul><li>Действует 15 недель</li><li>Отработка пропусков</li><li>Материалы включены</li><li>Заморозка при болезни</li></ul><a class="btn alt" href="#book">Выбрать</a></div>
+    </div>
+    <div class="trial">
+      <div class="im"><img src="img/party.jpg" alt="Детский стол с угощением и шарами на стене" loading="lazy" style="object-position:50% 62%"></div>
+      <div class="tx">
+        <h3>День рождения в студии</h3>
+        <p>Отметим праздник с мастер-классом по лепке или рисованию, угощением и тематическим оформлением. До 10 детей, 2 часа, от 9 500 ₽.</p>
+        <a class="btn mus" href="#book">Узнать про праздник</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <div class="eyebrow">Вопросы</div>
+    <h2>Что обычно спрашивают родители</h2>
+    <div class="fq">
+      <details><summary>Можно ли остаться с ребёнком на занятии?</summary><p>В группе 2–3 года родитель занимается вместе с малышом. Для 4–6 и 7–10 лет вы ждёте в зоне отдыха: чай, диван, Wi-Fi. На первых занятиях можно быть рядом, пока ребёнок не освоится.</p></details>
+      <details><summary>Что взять с собой на пробное?</summary><p>Ничего, кроме сменной обуви или носков. Материалы, фартуки и всё необходимое мы даём сами.</p></details>
+      <details><summary>Ребёнок стесняется. Как проходит знакомство?</summary><p>Педагог встречает ребёнка у двери, показывает класс, и начинается спокойная разминка. Никто не заставляет участвовать сразу — многие дети включаются на второй-третьей минуте.</p></details>
+      <details><summary>Если ребёнок заболел или мы пропустили?</summary><p>Предупредите нас в день занятия — отработаем в другой группе того же возраста. На абонементах от 8 занятий есть заморозка по справке.</p></details>
+      <details><summary>Кто занимается и сколько детей в группе?</summary><p>В группах 2–3 года — до 6 детей с родителями, в остальных — до 8. Так педагог успевает уделить внимание каждому.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bk" id="book">
+  <div class="w bg">
+    <div>
+      <div class="eyebrow">Запись</div>
+      <h2>Запишитесь на пробное занятие за 1 минуту</h2>
+      <p class="lead">Оставьте контакты, мы подтвердим время и расскажем, что принести. Пробное — 500 ₽, и они засчитываются в абонемент.</p>
+      <ul class="perks">
+        <li>Подтвердим запись звонком или в мессенджере</li>
+        <li>Первое занятие проходит в обычной группе</li>
+        <li>Если не подойдёт — вернём деньги за пробное</li>
+      </ul>
+    </div>
+    <div class="form" id="formBox">
+      <form id="form" novalidate>
+        <div class="fr">
+          <div class="f" id="fn"><label for="name">Ваше имя</label><input id="name" autocomplete="name" placeholder="Например, Ольга"><div class="e">Введите имя</div></div>
+          <div class="f" id="fp"><label for="phone">Телефон</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"><div class="e">Введите телефон полностью</div></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label for="age">Возраст ребёнка</label><select id="age"><option value="2">2–3 года</option><option value="4" selected>4–6 лет</option><option value="7">7–10 лет</option></select></div>
+          <div class="f" id="fs"><label for="slot">Занятие</label><select id="slot"></select><div class="e">Выберите занятие</div></div>
+        </div>
+        <div class="f"><label for="cm">Комментарий (необязательно)</label><textarea id="cm" placeholder="Имя ребёнка, пожелания, вопросы"></textarea></div>
+        <button class="btn" type="submit">Записаться на пробное</button>
+        <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку данных. Это демо — заявка никуда не отправляется.</p>
+      </form>
+      <div class="ok" id="ok" hidden>
+        <div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Заявка принята</h3>
+        <p id="okTx"></p>
+        <div class="sm" id="okSm"></div>
+        <p>Мы позвоним в течение 15 минут в рабочее время и подтвердим запись.</p>
+        <button class="btn alt" id="again" type="button" style="margin-top:10px">Записать ещё одного ребёнка</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="w cg">
+    <div>
+      <div class="eyebrow">Контакты</div>
+      <h2>Мы в Москве, на улице Костикова</h2>
+      <div class="cl">
+        <div><small>Адрес</small><b>ул. Костикова, 5, Москва, 123100</b></div>
+        <div><small>Телефон</small><b>+7 (495) 000-52-17</b></div>
+        <div><small>Часы работы</small><b>Пн–Пт 9:00–20:00 · Сб–Вс 10:00–17:00</b></div>
+      </div>
+    </div>
+    <div class="mp rev"><img src="img/map.jpg" alt="Карта: улица Костикова, 5" loading="lazy"><a href="https://yandex.ru/maps/?text=%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%205" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>© Студия «Ладошка»</span>
+    <span>Демонстрационный сайт: студия, адрес, телефон и педагоги вымышлены.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var DN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],DF=['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'];
+var MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var G={
+ 2:{n:'Малыши · 2–3 года',img:'toddlers',pos:'50% 50%',dur:'45 минут',size:'до 6 детей',who:'вместе с родителем',
+   t:'Первые шаги в творчестве и речи',
+   l:['Сенсорные игры, лепка из мягкого теста, первые краски','Пирамидки, кубики, сортеры — тренируем моторику','Рифмы, песенки и простые слова вслух','Мама или папа рядом: малыш привыкает спокойно']},
+ 4:{n:'Дошколята · 4–6 лет',img:'hands',pos:'45% 50%',dur:'60 минут',size:'до 8 детей',who:'родитель ждёт в холле',
+   t:'Играя, готовимся к школе',
+   l:['Рисование, лепка, поделки — каждый уносит свою работу','Буквы, звуки, счёт и логика без зубрёжки','Пазлы, конструкторы, настольные игры в паре','Учимся слушать, договариваться и доводить дело до конца']},
+ 7:{n:'Школьники · 7–10 лет',img:'teacher',pos:'50% 35%',dur:'75 минут',size:'до 8 детей',who:'самостоятельно',
+   t:'Думаем, рисуем и говорим уверенно',
+   l:['Акварель и рисунок: от идеи до готовой картины','Логические задачи и головоломки, которые хочется решить','English через игру: диалоги, песни, мини-сценки','Проекты, которые можно показать семье']}
+};
+var S=[
+ [[10,'2','Мама и я: сенсорика'],[17,'4','Буквы и звуки'],[18,'7','Логика и головоломки']],
+ [[10,'2','Лепка с малышами'],[16.5,'4','Творческая мастерская'],[18,'7','Рисунок и акварель']],
+ [[10,'2','Мама и я: сенсорика'],[17,'4','Счёт и логика'],[18,'7','English через игру']],
+ [[10,'2','Лепка с малышами'],[16.5,'4','Творческая мастерская'],[18,'7','Логика и головоломки']],
+ [[10,'2','Игры и движение'],[17,'4','Буквы и звуки'],[18,'7','Рисунок и акварель']],
+ [[10,'2','Мама и я: сенсорика'],[11.5,'4','Творческая мастерская'],[13,'7','English через игру']],
+ [[11,'4','Счёт и логика'],[12.5,'7','Рисунок и акварель']]
+];
+var cap={2:6,4:8,7:8};
+function tm(h){var m=Math.round((h%1)*60);return Math.floor(h)+':'+(m<10?'0':'')+m}
+var slots=[];
+S.forEach(function(d,di){d.forEach(function(s,si){
+  var k=(di*5+si*3+(s[1]|0))%7; var left=k===6?0:(k===0?1:(k===1?2:k+1)); left=Math.min(left,cap[s[1]]);
+  slots.push({id:di+'-'+si,d:di,h:s[0],a:+s[1],t:s[2],left:left,min:{2:45,4:60,7:75}[s[1]]})})});
+var age=0,selId=null,day=0;
+var today=new Date();today.setHours(0,0,0,0);
+var td=(today.getDay()+6)%7;
+function nextDate(d){var diff=(d-td+7)%7;var dt=new Date(today);dt.setDate(dt.getDate()+diff);return dt}
+function dstr(dt){return dt.getDate()+' '+MN[dt.getMonth()]}
+function seats(n){return n===0?'мест нет · лист ожидания':'осталось '+n+(n===1?' место':n<5?' места':' мест')}
+
+// hero next lesson
+(function(){var now=new Date(),nh=now.getHours()+now.getMinutes()/60,best=null;
+  for(var i=0;i<8&&!best;i++){var d=(td+i)%7;slots.filter(function(s){return s.d===d&&s.left>0&&(i>0||s.h>nh)}).sort(function(a,b){return a.h-b.h}).some(function(s){best={s:s,i:i};return true})}
+  if(best){var dt=new Date(today);dt.setDate(dt.getDate()+best.i);var w=best.i===0?'сегодня':best.i===1?'завтра':DN[best.s.d].toLowerCase()+', '+dstr(dt);
+    $('#nextTxt').textContent=w+' в '+tm(best.s.h)+' · '+{2:'2–3',4:'4–6',7:'7–10'}[best.s.a]+' '+(best.s.a===2?'года':'лет')}
+})();
+
+// groups
+function renderGroup(){
+  var a=age||4,g=G[a];
+  $$('#gtabs .tab').forEach(function(b){b.setAttribute('aria-selected',+b.dataset.age===a)});
+  $('#gp').innerHTML='<div class="im"><img src="img/'+g.img+'.jpg" alt="" style="object-position:'+g.pos+'"></div><div class="tx"><div class="eyebrow">'+g.n+'</div><h3 style="font-size:28px">'+g.t+'</h3><div class="tags"><span class="tag">'+g.dur+'</span><span class="tag">'+g.size+'</span><span class="tag m">'+g.who+'</span></div><ul>'+g.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="go"><a class="btn" href="#schedule" data-go="'+a+'">Смотреть расписание</a><span class="pr">от <b>600 ₽</b> за занятие</span></div></div>';
+  var el=$('#gp');el.style.animation='none';el.offsetHeight;el.style.animation='';
+}
+function setAge(a,scroll){age=a;renderGroup();renderSchedule();
+  $$('#heroAge .chip').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.age===a)});
+  $$('#flt .chip').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.age===a)});
+  var ba=$('#age');if(a&&ba){ba.value=a;fillSlots()}
+  if(scroll){var t=$(scroll);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}}
+$('#heroAge').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)setAge(+b.dataset.age,'#groups')});
+$('#gtabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)setAge(+b.dataset.age)});
+$('#flt').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)setAge(+b.dataset.age)});
+$('#gp').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){setAge(+b.dataset.go)}});
+
+// schedule
+function renderSchedule(){
+  var g=$('#grid'),h='',dh='';
+  for(var d=0;d<7;d++){
+    var dt=nextDate(d);
+    dh+='<button class="day" data-d="'+d+'" aria-pressed="'+(d===day)+'">'+DN[d]+'<small>'+dt.getDate()+'</small></button>';
+    var list=slots.filter(function(s){return s.d===d&&(!age||s.a===age)});
+    h+='<div class="col'+(d===td?' today':'')+(d===day?' show':'')+'" data-d="'+d+'"><h4>'+DN[d]+'<span>'+dt.getDate()+'</span></h4>'+
+    (list.length?list.map(function(s){return '<button class="slot'+(s.left===0?' full':'')+(s.id===selId?' sel':'')+'" data-id="'+s.id+'" data-a="'+s.a+'"><b>'+tm(s.h)+'</b><div><span>'+s.t+'</span><em>'+seats(s.left)+'</em></div></button>'}).join(''):'<div class="empty">В этот день для выбранного возраста занятий нет</div>')+'</div>';
+  }
+  g.innerHTML=h;$('#days').innerHTML=dh;
+}
+$('#days').addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;day=+b.dataset.d;
+  $$('#days .day').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.d===day)});
+  $$('#grid .col').forEach(function(c){c.classList.toggle('show',+c.dataset.d===day)})});
+$('#grid').addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b)return;
+  selId=b.dataset.id;var s=slots.filter(function(x){return x.id===selId})[0];
+  $('#age').value=s.a;fillSlots();$('#slot').value=selId;
+  $$('#grid .slot').forEach(function(x){x.classList.toggle('sel',x.dataset.id===selId)});
+  $('#book').scrollIntoView({behavior:'smooth',block:'start'});});
+
+// lesson bar
+var LS=[['Встреча · 5 минут','Здороваемся, снимаем обувь, находим своё место. Ребёнок спокойно входит в ритм занятия.'],['Разминка · 10 минут','Пальчиковые игры, движения и песенка. Включаем внимание и настроение.'],['Главное дело · 35 минут','Лепка, рисование, буквы или логика — по программе группы. Работаем малыми шагами, с паузами.'],['Прощание · 10 минут','Показываем работы, хвалим за старание и договариваемся о следующей встрече. Забираем поделку домой.']];
+function setLS(i){$$('#bar .seg').forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===i)});$('#sd').innerHTML='<b>'+LS[i][0]+'</b><p>'+LS[i][1]+'</p>'}
+$('#bar').addEventListener('click',function(e){var b=e.target.closest('.seg');if(b)setLS(+b.dataset.i)});
+setLS(0);
+
+// booking form
+function fillSlots(){
+  var a=+$('#age').value,sel=$('#slot'),prev=sel.value;
+  var list=slots.filter(function(s){return s.a===a});
+  sel.innerHTML=list.map(function(s){return '<option value="'+s.id+'">'+DN[s.d]+', '+dstr(nextDate(s.d))+' · '+tm(s.h)+' · '+s.t+(s.left===0?' (лист ожидания)':'')+'</option>'}).join('');
+  if(list.some(function(s){return s.id===prev}))sel.value=prev}
+$('#age').addEventListener('change',fillSlots);
+$('#phone').addEventListener('input',function(){
+  var d=this.value.replace(/\D/g,'');if(d[0]==='8'||d[0]==='7')d=d.slice(1);d=d.slice(0,10);
+  var r='+7';if(d.length)r+=' ('+d.slice(0,3);if(d.length>=3)r+=') '+d.slice(3,6);if(d.length>=6)r+='-'+d.slice(6,8);if(d.length>=8)r+='-'+d.slice(8,10);
+  this.value=d.length?r:''});
+$('#form').addEventListener('submit',function(e){e.preventDefault();
+  var okN=$('#name').value.trim().length>1,okP=$('#phone').value.replace(/\D/g,'').length===11;
+  $('#fn').classList.toggle('err',!okN);$('#fp').classList.toggle('err',!okP);
+  if(!okN||!okP)return;
+  var s=slots.filter(function(x){return x.id===$('#slot').value})[0];
+  var w=s.left===0;
+  $('#okTx').textContent=$('#name').value.trim()+', '+(w?'мы добавили вас в лист ожидания.':'мы забронировали место на пробное занятие.');
+  $('#okSm').textContent=DN[s.d]+', '+dstr(nextDate(s.d))+' · '+tm(s.h)+' · '+s.t;
+  $('#form').hidden=true;$('#ok').hidden=false});
+$('#again').addEventListener('click',function(){$('#form').reset();$('#ok').hidden=true;$('#form').hidden=false;fillSlots()});
+
+// menu
+var burger=$('#burger'),nav=$('#nav');
+burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+// reveal
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15}):null;
+['.rev','#lessonBox'].forEach(function(s){$$(s).forEach(function(el){io?io.observe(el):el.classList.add('in')})});
+
+// init
+setAge(0);
+if(today.getDay()===0)day=6;else day=td;
+renderSchedule();
+$$('#heroAge .chip').forEach(function(b){b.setAttribute('aria-pressed','false')});
+fillSlots();
+})();
+</script>
+
+</body></html>
