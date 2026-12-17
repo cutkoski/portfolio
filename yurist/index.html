@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Демо-сайт-визитка адвоката из Владимира: направления практики, проверка ситуации, порядок работы, гонорары.">
+<title>Адвокат Елена Рощина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8e9eb;--paper:#f3f4f5;--ink:#15161a;--mut:#5b5e66;--line:#cdd0d4;--ink2:#222428;
+  --red:#7a1f2b;--red2:#5e1520;--redsoft:#e8dcdd;--gold:#9fa2a9;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.015em}
+h2{font-size:clamp(32px,4vw,50px);letter-spacing:-.01em}
+h3{font-size:24px}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:92px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow:before{content:"";width:34px;height:1.5px;background:var(--red)}
+.lead{color:var(--mut);max-width:540px;margin-top:18px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--red);color:#fff;font-weight:500;padding:15px 28px;border-radius:2px;text-decoration:none;min-height:50px;letter-spacing:.01em;transition:background .3s,transform .3s}
+.btn:hover{background:var(--red2)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.btn.lt{background:var(--paper);color:var(--ink)}
+.btn.lt:hover{background:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+
+/* top bar + header */
+.top{background:var(--ink);color:#cdd0d4;font-size:13px;padding-top:env(safe-area-inset-top,0px)}
+.top .w{display:flex;justify-content:space-between;gap:16px;padding-block:9px;flex-wrap:wrap}
+.top b{color:#fff;font-weight:500}
+header{position:sticky;top:0;z-index:30;background:rgba(232,233,235,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:70px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo i{width:38px;height:38px;border:1.5px solid var(--red);display:grid;place-items:center;font-family:Spectral,serif;font-style:normal;font-weight:600;font-size:22px;color:var(--red)}
+.logo span{line-height:1.15;font-family:Spectral,serif;font-size:19px;font-weight:600}
+.logo small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{text-decoration:none;font-size:14.5px;color:var(--mut);padding:6px 0;border-bottom:1.5px solid transparent;transition:color .25s,border-color .25s}
+nav a:hover{color:var(--ink);border-color:var(--red)}
+.hd .btn{padding:10px 20px;min-height:42px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;position:relative;margin-left:auto}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ink);transition:transform .3s,opacity .2s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:20px}.burger i:nth-child(3){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{padding-block:64px 0}
+.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:end}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero .lead{font-size:18px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.fig{position:relative}
+.fig .im{aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+.fig img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.fig:after{content:"";position:absolute;left:-14px;top:14px;right:14px;bottom:-14px;border:1.5px solid var(--gold);z-index:-1}
+.fig figcaption{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(23,24,27,.82));color:#fff;padding:60px 20px 18px;font-size:13px}
+.fig figcaption b{display:block;font-family:Spectral,serif;font-size:21px;font-weight:500}
+.stats{margin-top:70px;background:var(--ink);color:#fff}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.st{padding:32px 24px 30px 0;border-right:1px solid #34363b;margin-right:24px}
+.st:last-child{border:0;margin:0}
+.st b{display:block;font-family:Spectral,serif;font-weight:500;font-size:48px;line-height:1;color:#fff}
+.st b sup{font-size:.45em;color:var(--gold);vertical-align:top;margin-left:2px}
+.st span{display:block;margin-top:10px;font-size:13.5px;color:#a9acb2;line-height:1.4}
+
+/* ledger */
+.lg{margin-top:44px;border-top:1.5px solid var(--ink)}
+.row{border-bottom:1px solid var(--line)}
+.row button{width:100%;display:grid;grid-template-columns:64px 1fr auto 28px;gap:16px;align-items:center;text-align:left;background:transparent;border:0;cursor:pointer;padding:26px 0;transition:padding .35s}
+.row .n{font-family:Spectral,serif;font-size:20px;color:var(--gold)}
+.row .t{font-family:Spectral,serif;font-size:clamp(24px,2.6vw,32px);font-weight:500;line-height:1.1}
+.row .p{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.row .x{width:22px;height:22px;position:relative;justify-self:end}
+.row .x:before,.row .x:after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--red);transition:transform .4s}
+.row .x:after{transform:rotate(90deg)}
+.row.open .x:after{transform:rotate(0)}
+.row button:hover .t{color:var(--red)}
+.row.open .t{color:var(--red)}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.row.open .bd{grid-template-rows:1fr}
+.bd>div{overflow:hidden}
+.bi{display:grid;grid-template-columns:64px 1.1fr 1fr;gap:16px 40px;padding:0 0 34px}
+.bi p{color:var(--mut);max-width:480px;grid-column:2}
+.bi ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;grid-column:3;grid-row:1/3}
+.bi li{padding-left:22px;position:relative}
+.bi li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:1.5px;background:var(--red)}
+.bi a{grid-column:2;justify-self:start;font-weight:500;color:var(--red);text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:2px;align-self:end}
+
+/* triage */
+.tr{background:var(--ink);color:#fff}
+.tr .eyebrow{color:var(--gold)}.tr .eyebrow:before{background:var(--gold)}
+.tr .lead{color:#b4b7bd}
+.tg{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.tb{background:#202226;border:1px solid #33363b;padding:34px;min-height:380px}
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog i{flex:1;height:3px;background:#3a3d43;transition:background .4s}
+.prog i.on{background:var(--gold)}
+.tb h3{font-size:28px;margin-bottom:22px}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid #3d4046;color:#fff;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .3s,background .3s,padding .3s}
+.opt:after{content:"→";color:var(--gold);opacity:0;transition:opacity .3s}
+.opt:hover{border-color:var(--gold);background:#27292e;padding-left:24px}.opt:hover:after{opacity:1}
+.back{background:none;border:0;color:#9a9da4;cursor:pointer;margin-top:12px;padding:6px 0;font-size:14px}
+.back:hover{color:#fff}
+.res{animation:fi .6s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.res .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;margin-bottom:16px}
+.res p{color:#c6c9ce;margin-bottom:18px}
+.res h4{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.res ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.res li{padding-left:22px;position:relative}
+.res li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:1.5px;background:var(--gold)}
+.res .cta{margin-top:0}
+
+/* process */
+.pr{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.pr .sticky{position:sticky;top:110px}
+.steps{position:relative;padding-left:58px}
+.steps:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:1.5px;background:var(--line)}
+.steps:after{content:"";position:absolute;left:19px;top:8px;width:1.5px;background:var(--red);height:0;transition:height 2.6s cubic-bezier(.4,.1,.2,1) .2s}
+.steps.in:after{height:calc(100% - 16px)}
+.sp{position:relative;padding-bottom:42px}
+.sp:last-child{padding-bottom:0}
+.sp .nn{position:absolute;left:-58px;top:0;width:40px;height:40px;background:var(--bg);border:1.5px solid var(--red);display:grid;place-items:center;font-family:Spectral,serif;font-size:19px;color:var(--red);z-index:1}
+.sp h3{font-size:28px;margin-bottom:4px}
+.sp .t{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sp p{color:var(--mut);max-width:520px}
+
+/* about */
+.ab{padding:0;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.ab>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;object-position:50% 60%}
+.ab:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,24,27,.92) 20%,rgba(23,24,27,.3));z-index:1}
+.ab .w{position:relative;z-index:2;padding-block:110px}
+.ab .eyebrow{color:var(--gold)}.ab .eyebrow:before{background:var(--gold)}
+.ab blockquote{margin:0;font-family:Spectral,serif;font-style:italic;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.2;max-width:720px}
+.cr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;max-width:860px;border-top:1px solid #5a5b5f}
+.cr div{padding:22px 24px 0 0;font-size:14.5px;color:#d2d5d9}
+.cr b{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.nt{font-size:12px;color:#9a9da4;margin-top:30px}
+
+/* fees */
+.fee{margin-top:40px;border-top:1.5px solid var(--ink)}
+.fr{display:grid;grid-template-columns:1.1fr 2fr auto;gap:30px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.fr:hover{background:var(--paper);padding-inline:16px}
+.fr h3{font-size:25px}
+.fr p{color:var(--mut);font-size:15px}
+.fr .s{font-family:Spectral,serif;font-size:30px;font-weight:500;white-space:nowrap}
+.fr .s small{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--mut);font-weight:400}
+.warn{margin-top:24px;font-size:14px;color:var(--mut);max-width:700px}
+
+/* form */
+.bk{background:var(--paper);border-block:1px solid var(--line)}
+.bg2{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.perks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;color:var(--mut)}
+.perks li{padding-left:28px;position:relative}
+.perks li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.form{background:#fff;border:1px solid var(--line);padding:34px;border-top:3px solid var(--red)}
+.f{margin-bottom:18px;min-width:0}
+.f>label,.f>span{display:block;font-size:13px;font-weight:500;margin-bottom:7px;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:12px 14px;min-height:48px;border-radius:0;transition:border-color .3s,background .3s}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.f.err input{border-color:var(--red)}
+.f .e{display:none;color:var(--red);font-size:12px;margin-top:4px}
+.f.err .e{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.o2{border:1px solid var(--line);background:transparent;padding:10px 18px;cursor:pointer;font-size:14.5px;transition:all .3s}
+.o2:hover{border-color:var(--ink)}
+.o2[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.form .btn{width:100%}
+.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:14px}
+.ok{text-align:center;padding:18px 4px;animation:fi .7s}
+.ok .ck{width:62px;height:62px;border:1.5px solid var(--red);margin:0 auto 18px;display:grid;place-items:center}
+.ok .ck svg{width:30px;stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .7s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok p{color:var(--mut);margin:10px 0}
+.ok .sm{background:var(--bg);padding:14px 18px;margin:16px 0;font-weight:500}
+
+/* contacts */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.cl{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.cl div{padding:18px 0;border-bottom:1px solid var(--line)}
+.cl small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.cl b{font-family:Spectral,serif;font-size:23px;font-weight:500;line-height:1.25}
+.mp{position:relative;border:1px solid var(--line)}
+.mp img{width:100%;height:auto}
+.mp a{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+footer{background:var(--ink);color:#a9acb2;padding:30px 0 44px;font-size:13px}
+footer .w{display:grid;gap:8px}footer b{color:#fff;font-weight:500}
+
+@media (max-width:900px){
+  section{padding-block:60px}
+  .top .w{justify-content:center}.top .hide{display:none}
+  nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);padding:6px max(16px,env(safe-area-inset-left,0px)) 18px;border-bottom:1px solid var(--line);transform-origin:top;transform:scaleY(0);opacity:0;pointer-events:none;transition:transform .35s,opacity .25s}
+  nav.open{transform:none;opacity:1;pointer-events:auto}
+  nav a{font-size:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}.hd .btn{display:none}
+  .hero{padding-top:34px}
+  .hg,.tg,.pr,.bg2,.cg{grid-template-columns:1fr}
+  .hg{gap:40px}
+  .fig{max-width:420px;margin:0 14px 14px 0}
+  .fig .im{aspect-ratio:4/4.4}
+  .stats{margin-top:44px}
+  .stats .w{grid-template-columns:1fr 1fr}
+  .st{padding:22px 12px 22px 0;margin-right:12px;border-bottom:1px solid #34363b}
+  .st:nth-child(2){border-right:0;margin:0}.st:nth-child(3){border-bottom:0}.st:nth-child(4){border:0;margin:0}
+  .st b{font-size:38px}
+  .row button{grid-template-columns:40px 1fr 24px;padding:20px 0;gap:10px}
+  .row .p{display:none}
+  .bi{grid-template-columns:1fr;padding:0 0 28px 50px;gap:18px}
+  .bi p,.bi ul,.bi a{grid-column:1;grid-row:auto}
+  .tg{gap:36px}.tb{padding:24px 20px;min-height:0}
+  .pr{gap:34px}.pr .sticky{position:static}
+  .steps{padding-left:54px}.sp .nn{left:-54px}
+  .ab .w{padding-block:70px}
+  .cr{grid-template-columns:1fr}.cr div{border-bottom:1px solid #3a3b3f;padding:16px 0}
+  .fr{grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0}
+  .fr p{grid-column:1/-1;order:3}
+  .fr:hover{padding-inline:0;background:none}
+  .fr .s{font-size:26px}
+  .bg2{gap:36px}.form{padding:24px 18px}.two{grid-template-columns:1fr;gap:0}
+  .cg{gap:34px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.steps:after{height:calc(100% - 16px)}html{scroll-behavior:auto}}
+</style>
+</head><body>
+
+<div class="top"><div class="w"><span class="hide">Владимир · Никитская ул., 4 · Пн–Пт 9:00–19:00</span><span>Звоните: <b>+7 (4922) 00-47-19</b></span></div></div>
+<header>
+  <div class="w hd">
+    <a class="logo" href="#top"><i>Р</i><span>Елена Рощина<small>адвокат</small></span></a>
+    <nav id="nav"><a href="#practice">Практика</a><a href="#check">Проверка</a><a href="#process">Как веду дело</a><a href="#about">Об адвокате</a><a href="#fees">Гонорары</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" href="#book">Задать вопрос</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hg">
+    <div>
+      <div class="eyebrow rv">Адвокатский кабинет · Владимир</div>
+      <h1 class="rv d1">Защищаю интересы <em>спокойно</em> и по закону</h1>
+      <p class="lead rv d2">Семейные, жилищные и трудовые споры, сделки с недвижимостью, долги и банки. Сначала разбираюсь в деле и честно называю шансы, потом называю цену.</p>
+      <div class="cta rv d2"><a class="btn" href="#book">Записаться на консультацию</a><a class="btn alt" href="#check">Проверить свою ситуацию</a></div>
+    </div>
+    <figure class="fig rv d1" style="margin:0">
+      <div class="im"><img src="img/me.jpg" alt="Адвокат Елена Рощина в рабочем кабинете"></div>
+      <figcaption><b>Елена Викторовна Рощина</b>Адвокат, член Адвокатской палаты</figcaption>
+    </figure>
+  </div>
+  <div class="stats">
+    <div class="w">
+      <div class="st"><b data-n="14">14</b><span>лет адвокатской практики</span></div>
+      <div class="st"><b data-n="620">620<sup>+</sup></b><span>завершённых дел</span></div>
+      <div class="st"><b data-n="87">87<sup>%</sup></b><span>дел закрыто в пользу доверителя</span></div>
+      <div class="st"><b data-n="24">24<sup>ч</sup></b><span>ответ на обращение в рабочие дни</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="w">
+    <div class="eyebrow rv">Практика</div>
+    <h2 class="rv d1">Чем я занимаюсь</h2>
+    <p class="lead rv d2">Пять направлений. Нажмите на строку, чтобы увидеть, с чем именно я помогаю.</p>
+    <div class="lg rv" id="lg"></div>
+  </div>
+</section>
+
+<section class="tr" id="check">
+  <div class="w tg">
+    <div>
+      <div class="eyebrow rv">Проверка ситуации</div>
+      <h2 class="rv d1">Три вопроса, чтобы понять, с чего начать</h2>
+      <p class="lead rv d2">Ответьте, и я подскажу, какие документы собрать и каким должен быть первый шаг. Это ориентир, не заключение по делу.</p>
+    </div>
+    <div class="tb rv d1" id="tb"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="w pr">
+    <div class="sticky">
+      <div class="eyebrow rv">Как я веду дело</div>
+      <h2 class="rv d1">Понятный порядок работы</h2>
+      <p class="lead rv d2">Вы всегда знаете, на каком этапе дело и сколько это стоит. Условия закрепляю в договоре до начала работы.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="sp rv"><div class="nn">1</div><h3>Консультация</h3><div class="t">60 минут · очно или онлайн</div><p>Изучаю документы, объясняю правовую позицию и честно оцениваю перспективы.</p></div>
+      <div class="sp rv"><div class="nn">2</div><h3>Договор и стратегия</h3><div class="t">1–2 дня</div><p>Фиксируем объём работы, стоимость и сроки. Никаких доплат, которых нет в договоре.</p></div>
+      <div class="sp rv"><div class="nn">3</div><h3>Работа по делу</h3><div class="t">по плану в договоре</div><p>Готовлю претензии, иски и жалобы, веду переговоры, представляю интересы в суде и органах власти.</p></div>
+      <div class="sp rv"><div class="nn">4</div><h3>Отчёт и результат</h3><div class="t">на каждом этапе</div><p>Сообщаю о каждом значимом шаге. По итогам передаю все документы и объясняю, что делать дальше.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ab" id="about">
+  <img src="img/office.jpg" alt="">
+  <div class="w">
+    <div class="eyebrow rv">Об адвокате</div>
+    <blockquote class="rv d1">«Хороший юрист говорит клиенту не то, что тот хочет услышать, а то, что нужно знать до принятия решения».</blockquote>
+    <div class="cr rv d2">
+      <div><b>Образование</b>Юридический факультет, магистратура по гражданскому праву</div>
+      <div><b>Статус</b>Адвокат, член Адвокатской палаты, регистрационный номер в реестре</div>
+      <div><b>Принципы</b>Адвокатская тайна, честная оценка шансов, письменный договор</div>
+    </div>
+    <p class="nt">Демо-сайт: имя, фото, статистика и контакты вымышлены, для примера.</p>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="w">
+    <div class="eyebrow rv">Гонорары</div>
+    <h2 class="rv d1">Стоимость называю заранее</h2>
+    <div class="fee rv d2">
+      <div class="fr"><h3>Консультация</h3><p>Разбор ситуации и документов, письменные рекомендации по запросу.</p><div class="s">3 000 ₽ <small>/ 60 мин</small></div></div>
+      <div class="fr"><h3>Документы</h3><p>Договор, претензия, исковое заявление, жалоба, отзыв на иск.</p><div class="s">от 5 000 ₽</div></div>
+      <div class="fr"><h3>Переговоры и досудебка</h3><p>Работа с противоположной стороной, банком или застройщиком.</p><div class="s">от 15 000 ₽</div></div>
+      <div class="fr"><h3>Представительство в суде</h3><p>Ведение дела в суде первой инстанции. Стоимость фиксируется в договоре.</p><div class="s">от 40 000 ₽</div></div>
+      <div class="fr"><h3>Сопровождение сделки</h3><p>Проверка продавца и объекта, договор, расчёты, регистрация.</p><div class="s">от 25 000 ₽</div></div>
+    </div>
+    <p class="warn">Итоговая цена зависит от сложности дела и называется после консультации. Результат дела не гарантирую: адвокат не вправе обещать исход.</p>
+  </div>
+</section>
+
+<section class="bk" id="book">
+  <div class="w bg2">
+    <div>
+      <div class="eyebrow rv">Обращение</div>
+      <h2 class="rv d1">Опишите ситуацию, я отвечу в течение рабочего дня</h2>
+      <p class="lead rv d2">Достаточно пары предложений. Документы не нужны, их я запрошу после первого разговора.</p>
+      <ul class="perks rv d2"><li>Всё, что вы напишете, защищено адвокатской тайной</li><li>Первичный ответ о том, подходит ли дело под мою практику, бесплатно</li><li>Если дело не моё, подскажу коллегу</li></ul>
+    </div>
+    <div class="form rv d1" id="formBox">
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="f" id="fn"><label for="name">Ваше имя</label><input id="name" autocomplete="given-name" placeholder="Имя"><div class="e">Введите имя</div></div>
+          <div class="f" id="fc"><label for="cn">Телефон или Telegram</label><input id="cn" autocomplete="tel" placeholder="+7 ... или @ник"><div class="e">Укажите, как с вами связаться</div></div>
+        </div>
+        <div class="f"><label for="area">Направление</label><select id="area"></select></div>
+        <div class="f"><span>Срочность</span><div class="opts" id="urg"><button type="button" class="o2" aria-pressed="false">Срочно, есть сроки</button><button type="button" class="o2" aria-pressed="true">В ближайшие дни</button><button type="button" class="o2" aria-pressed="false">Не горит</button></div></div>
+        <div class="f"><label for="cm">Коротко о ситуации</label><textarea id="cm" placeholder="Что произошло и чего вы хотите добиться"></textarea></div>
+        <button class="btn" type="submit">Отправить обращение</button>
+        <p class="fine">Данные используются только для связи. Это демо: обращение никуда не отправляется.</p>
+      </form>
+      <div class="ok" id="ok" hidden>
+        <div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Обращение принято</h3>
+        <p id="okTx"></p><div class="sm" id="okSm"></div>
+        <p>Отвечу в течение рабочего дня.</p>
+        <button class="btn alt" id="again" type="button" style="margin-top:8px">Отправить ещё одно</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="w cg">
+    <div>
+      <div class="eyebrow rv">Контакты</div>
+      <h2 class="rv d1">Кабинет в центре Владимира</h2>
+      <div class="cl rv d2">
+        <div><small>Адрес</small><b>Никитская ул., 4, Владимир, 600000</b></div>
+        <div><small>Телефон</small><b>+7 (4922) 00-47-19</b></div>
+        <div><small>Приём</small><b>Пн–Пт 9:00–19:00, по записи</b></div>
+      </div>
+    </div>
+    <div class="mp rv d1"><img src="img/map.jpg" alt="Карта: Никитская улица, 4, Владимир" loading="lazy"><a href="https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%204" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><span><b>Адвокат Елена Рощина</b> · Владимир</span><span>Демонстрационный сайт: имя, фото, адрес, телефон, цены и статистика вымышлены. Материалы сайта не являются юридической консультацией.</span></div></footer>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var A=[
+ {k:'Семейное право',p:'развод, алименты, раздел имущества',d:'Помогаю пройти трудные вопросы без лишних конфликтов и защищаю интересы, в том числе детей.',l:['Расторжение брака и раздел имущества','Алименты: взыскание, изменение, уменьшение','Определение места жительства ребёнка','Брачные договоры и соглашения']},
+ {k:'Недвижимость и жильё',p:'сделки, споры, наследство',d:'Проверяю документы и защищаю права собственников, покупателей и наследников.',l:['Проверка объекта и продавца перед покупкой','Споры с застройщиком и управляющей компанией','Наследство, оспаривание завещаний','Выселение, права пользования жильём']},
+ {k:'Трудовые споры',p:'увольнение, зарплата, выплаты',d:'Защищаю работников при нарушении трудовых прав и помогаю договориться с работодателем.',l:['Незаконное увольнение и восстановление','Взыскание невыплаченной зарплаты','Сокращение, компенсации, выходное пособие','Проверка трудовых договоров']},
+ {k:'Долги и банки',p:'кредиты, взыскание, банкротство',d:'Разбираю долговую нагрузку, веду споры с банками и взыскателями, объясняю риски банкротства.',l:['Споры с банками и коллекторами','Реструктуризация и защита от взыскания','Банкротство физических лиц','Защита от необоснованных списаний']},
+ {k:'Защита бизнеса',p:'договоры, споры, проверки',d:'Сопровождаю малый бизнес: договоры, претензии, споры с контрагентами и проверки.',l:['Договоры с поставщиками и клиентами','Взыскание долгов с контрагентов','Споры с налоговой и контролирующими органами','Юридическая поддержка по абонементу']}
+];
+$('#lg').innerHTML=A.map(function(a,i){var n=('0'+(i+1)).slice(-2);return '<div class="row'+(i===0?' open':'')+'"><button aria-expanded="'+(i===0)+'"><span class="n">'+n+'</span><span class="t">'+a.k+'</span><span class="p">'+a.p+'</span><span class="x"></span></button><div class="bd"><div><div class="bi"><p>'+a.d+'</p><ul>'+a.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a href="#book" data-k="'+i+'">Задать вопрос по теме →</a></div></div></div></div>'}).join('');
+$('#lg').addEventListener('click',function(e){
+  var lk=e.target.closest('a[data-k]');if(lk){$('#area').value=lk.dataset.k;return}
+  var b=e.target.closest('.row>button');if(!b)return;var r=b.parentNode,o=r.classList.contains('open');
+  $$('#lg .row').forEach(function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});
+  if(!o){r.classList.add('open');b.setAttribute('aria-expanded',true)}});
+$('#area').innerHTML=A.map(function(a,i){return '<option value="'+i+'">'+a.k+'</option>'}).join('')+'<option value="5">Другое</option>';
+
+// triage
+var Q=[{q:'С чем связан ваш вопрос?',o:A.map(function(a){return a.k})},
+ {q:'На каком этапе ситуация?',o:['Ещё ничего не подписано и не подано','Получил претензию или требование','Уже идёт суд или есть решение']},
+ {q:'Есть ли жёсткие сроки?',o:['Да, сроки уже горят','Есть, но не сегодня','Сроков нет']}];
+var DOC=[['Паспорта, свидетельство о браке','Документы на имущество и сведения о доходах','Переписка, подтверждающая договорённости'],['Выписка из ЕГРН и правоустанавливающие документы','Договоры, акты, платёжные документы','Переписка с застройщиком или соседями'],['Трудовой договор и приказы','Расчётные листки, справки о доходах','Переписка и записи, подтверждающие нарушения'],['Кредитные договоры и графики платежей','Выписки по счетам, письма от банка','Постановления приставов, если есть'],['Договоры с контрагентами и акты','Платёжные документы и переписка','Учредительные документы организации']];
+var ST=['Пока ещё есть время, и это лучший момент для юриста: можно избежать спора или правильно оформить документы.','Нельзя игнорировать претензию: у неё есть сроки ответа. Важно не подписывать ничего до консультации.','Для суда критичны сроки обжалования и процессуальные действия. Нужен очный разбор материалов дела.'];
+var SP=['Срочно','Приоритет','Планово'];
+var ans=[],step=0;
+function drawT(){var h='<div class="prog">'+[0,1,2].map(function(i){return '<i class="'+(i<=step?'on':'')+'"></i>'}).join('')+'</div>';
+  if(step<3){var q=Q[step];h+='<h3>'+q.q+'</h3>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join('')+(step?'<button class="back">← Назад</button>':'')}
+  else{var a=A[ans[0]];h+='<div class="res"><span class="tag">'+SP[ans[2]]+'</span><h3>'+a.k+'</h3><p>'+ST[ans[1]]+(ans[2]===0?' Рекомендую записаться на консультацию в ближайшие дни.':'')+'</p><h4>Что подготовить</h4><ul>'+DOC[ans[0]].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="cta"><a class="btn" href="#book" data-k="'+ans[0]+'">Записаться с этим вопросом</a><button class="btn lt" id="rs" type="button">Пройти заново</button></div></div>'}
+  $('#tb').innerHTML=h}
+$('#tb').addEventListener('click',function(e){
+  var o=e.target.closest('.opt');if(o){ans[step]=+o.dataset.i;step++;drawT();return}
+  if(e.target.closest('.back')){step--;drawT();return}
+  if(e.target.closest('#rs')){ans=[];step=0;drawT();return}
+  var l=e.target.closest('a[data-k]');if(l){$('#area').value=l.dataset.k;$('#cm').value='Результат проверки: '+SP[ans[2]].toLowerCase()+'.'}});
+drawT();
+
+// form
+$('#urg').addEventListener('click',function(e){var b=e.target.closest('.o2');if(!b)return;$$('#urg .o2').forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
+$('#form').addEventListener('submit',function(e){e.preventDefault();
+  var a=$('#name').value.trim().length>1,c=$('#cn').value.trim().length>3;
+  $('#fn').classList.toggle('err',!a);$('#fc').classList.toggle('err',!c);if(!a||!c)return;
+  var u=$$('#urg .o2').filter(function(x){return x.getAttribute('aria-pressed')==='true'})[0].textContent;
+  $('#okTx').textContent=$('#name').value.trim()+', спасибо за обращение.';
+  $('#okSm').textContent=$('#area').options[$('#area').selectedIndex].text+' · '+u.toLowerCase();
+  $('#form').hidden=true;$('#ok').hidden=false});
+$('#again').addEventListener('click',function(){$('#form').reset();$('#ok').hidden=true;$('#form').hidden=false});
+
+// menu
+var bg=$('#burger'),nv=$('#nav');
+bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',function(e){if(e.target.tagName==='A'){nv.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+// counters
+function count(el){var n=+el.dataset.n,sup=el.querySelector('sup'),t0=null;
+  function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));
+    el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue=v:el.insertBefore(document.createTextNode(v),el.firstChild);
+    if(p<1)requestAnimationFrame(f)}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.insertBefore(document.createTextNode(n),el.firstChild);return}
+  requestAnimationFrame(f)}
+$$('.st b').forEach(function(b){if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=b.dataset.n});
+
+// reveal
+var els=$$('.rv');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){io.observe(el)});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io2.unobserve(x.target)}})},{threshold:.2});
+  io2.observe($('#steps'));
+  var cn=false,io3=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!cn){cn=true;$$('.st b').forEach(function(b){b.firstChild.nodeValue='0';count(b)});io3.disconnect()}})},{threshold:.4});
+  io3.observe($('.stats'));
+}else{els.forEach(function(el){el.classList.add('in')});$('#steps').classList.add('in')}
+})();
+</script>
+
+</body></html>
